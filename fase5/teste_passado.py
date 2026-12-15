@@ -1,21 +1,28 @@
 """Fase 5: teste com o passado da recomendação "esta empresa deve concorrer a este concurso".
 
-Para cada concurso de limpeza (concurso público/limitado) de 2025-2026 com lista de concorrentes:
+Para cada concurso de limpeza (concurso público/limitado) com lista de concorrentes:
   1. constrói o perfil de TODAS as empresas só com concursos ANTERIORES à data;
-  2. dá uma pontuação de adequação a cada empresa e ordena-as;
-  3. vê em que posição fica a empresa que ganhou (e as que concorreram).
+  2. calcula componentes de adequação para cada empresa e soma-as com pesos;
+  3. vê em que posição fica a empresa que ganhou.
 
-Pontuação (simples e explicável):
-  regiao     = fração dos concursos anteriores da empresa no mesmo distrito        (peso 3)
-  entidade   = 1 se já concorreu a esta entidade                                   (peso 1)
-  tamanho    = 1 se o preço base está entre o mínimo e o máximo a que já concorreu (peso 1)
-  atividade  = log(1 + concursos nos últimos 365 dias)                             (peso 0,5)
-  sucesso    = taxa de vitória anterior                                            (peso 1)
-Regra simples a bater: ordenar as empresas pelo n.º total de vitórias anteriores.
+Componentes (todas entre 0 e ~1, exceto atividade):
+  regiao            fração dos concursos anteriores da empresa no mesmo distrito
+  regiao_recente    o mesmo, só nos últimos 2 anos
+  entidade          já concorreu a esta entidade (0/1)
+  entidade_ganhou   já ganhou um concurso desta entidade (0/1)
+  tamanho           preço base entre o mínimo e o máximo a que já concorreu (0/1)
+  tamanho_proximo   proximidade ao tamanho típico (gaussiana em log10, desvio 0,3)
+  atividade         log(1 + concursos nos últimos 365 dias)
+  sucesso           taxa de vitória anterior
+
+Pesos: os de fase5/pesos.json (afinados em 2024 por fase5/afinar.py); senão os iniciais.
+Regra simples a bater: ordenar pelo n.º total de vitórias anteriores.
+Teste: concursos de 2025-2026 (nunca usados para escolher os pesos).
 
 Saída: fase5/resultados_teste.md
 """
 
+import json
 import math
 import sqlite3
 from collections import Counter, defaultdict
@@ -27,8 +34,22 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 BD = RAIZ / "db" / "base.sqlite"
 RESULTADOS = Path(__file__).parent / "resultados_teste.md"
+FICHEIRO_PESOS = Path(__file__).parent / "pesos.json"
 INICIO_TESTE = "2025-01-01"
-PESOS = {"regiao": 3, "entidade": 1, "tamanho": 1, "atividade": 0.5, "sucesso": 1}
+
+COMPONENTES = ["regiao", "regiao_recente", "entidade", "entidade_ganhou",
+               "tamanho", "tamanho_proximo", "atividade", "sucesso"]
+PESOS_INICIAIS = {"regiao": 3, "regiao_recente": 0, "entidade": 1, "entidade_ganhou": 0,
+                  "tamanho": 1, "tamanho_proximo": 0, "atividade": 0.5, "sucesso": 1}
+
+
+def pesos_atuais():
+    if FICHEIRO_PESOS.exists():
+        return json.loads(FICHEIRO_PESOS.read_text(encoding="utf-8"))["pesos"]
+    return dict(PESOS_INICIAIS)
+
+
+PESOS = pesos_atuais()
 
 
 def carregar():
@@ -51,77 +72,113 @@ def carregar():
 class Perfil:
     def __init__(self):
         self.distritos = Counter()
+        self.historico = []          # (data, distrito)
         self.entidades = set()
+        self.entidades_ganhas = set()
         self.bases = []
+        self.log_bases = []
         self.datas = []
         self.vitorias = 0
 
-    def pontuacao(self, distrito, entidade, base, hoje):
+    def adicionar(self, distrito, entidade, base, data, ganhou):
+        self.distritos[distrito] += 1
+        self.historico.append((data, distrito))
+        self.entidades.add(entidade)
+        if ganhou:
+            self.entidades_ganhas.add(entidade)
+        self.bases.append(base)
+        self.log_bases.append(math.log10(base))
+        self.datas.append(data)
+        self.vitorias += ganhou
+
+    def componentes(self, distrito, entidade, base, hoje):
         n = len(self.datas)
-        recentes = sum(1 for d in self.datas if d >= hoje - timedelta(days=365))
-        partes = {
-            "regiao": self.distritos[distrito] / n if distrito else 0,
-            "entidade": float(entidade in self.entidades),
-            "tamanho": float(min(self.bases) <= base <= max(self.bases)),
-            "atividade": math.log1p(recentes),
-            "sucesso": self.vitorias / n,
-        }
-        return sum(PESOS[k] * v for k, v in partes.items())
+        ha2anos = hoje - timedelta(days=730)
+        recentes2 = [d for dt, d in self.historico if dt >= ha2anos]
+        recentes1 = sum(1 for d in self.datas if d >= hoje - timedelta(days=365))
+        tipico = float(np.median(self.log_bases))
+        lb = math.log10(base) if base and base > 0 else tipico
+        return np.array([
+            self.distritos[distrito] / n if distrito else 0.0,
+            (recentes2.count(distrito) / len(recentes2)) if (distrito and recentes2) else 0.0,
+            float(entidade in self.entidades),
+            float(entidade in self.entidades_ganhas),
+            float(min(self.bases) <= (base or 0) <= max(self.bases)),
+            math.exp(-((lb - tipico) ** 2) / (2 * 0.3 ** 2)),
+            math.log1p(recentes1),
+            self.vitorias / n,
+        ])
+
+    def pontuacao(self, distrito, entidade, base, hoje, pesos=None):
+        pesos = pesos or PESOS
+        w = np.array([pesos.get(c, 0) for c in COMPONENTES])
+        return float(self.componentes(distrito, entidade, base, hoje) @ w)
+
+
+def matrizes(procs, conc, inicio, fim, min_empresas=50):
+    """Para cada concurso entre inicio e fim: (matriz componentes [empresas x k], índice do vencedor,
+    vitórias anteriores de cada empresa, índices dos concorrentes reais). Perfis só do passado."""
+    perfis = defaultdict(Perfil)
+    saida = []
+    for idp, data_pub, ent, base, distrito in procs:
+        hoje = date.fromisoformat(data_pub)
+        participantes = conc.get(idp, {})
+        if inicio <= data_pub < fim and participantes:
+            vencedores = [n for n, g in participantes.items() if g]
+            nifs = list(perfis)
+            if vencedores and len(nifs) > min_empresas:
+                M = np.array([perfis[n].componentes(distrito, ent, base, hoje) for n in nifs])
+                indice = {n: i for i, n in enumerate(nifs)}
+                saida.append((M, indice.get(vencedores[0]),
+                              np.array([perfis[n].vitorias for n in nifs]),
+                              [indice[n] for n in participantes if n in indice]))
+        for nif, ganhou in participantes.items():
+            perfis[nif].adicionar(distrito, ent, base, hoje, ganhou)
+    return saida, len(perfis)
+
+
+def posicoes(dados, w=None, regra=False):
+    """Posição do vencedor em cada concurso (vencedor sem histórico = último lugar)."""
+    pos = []
+    for M, iv, vit, _ in dados:
+        s = vit.astype(float) if regra else M @ w
+        if iv is None:
+            pos.append(len(s) + 1)
+        else:
+            pos.append(1 + int(np.sum(s > s[iv])))
+    return np.array(pos)
+
+
+def metricas(p):
+    return {"mediana": float(np.median(p)), "top3": float(np.mean(p <= 3)), "top10": float(np.mean(p <= 10)),
+            "top50": float(np.mean(p <= 50)), "mrr": float(np.mean(1 / p))}
 
 
 def main():
     procs, conc = carregar()
-    perfis = defaultdict(Perfil)
-    pos_sistema, pos_regra, recall10_sis, recall10_regra, n_concorrentes = [], [], [], [], []
-
-    for idp, data_pub, ent, base, distrito in procs:
-        hoje = date.fromisoformat(data_pub)
-        participantes = conc.get(idp, {})
-        if data_pub >= INICIO_TESTE and participantes:
-            vencedores = [n for n, g in participantes.items() if g]
-            candidatos = list(perfis)
-            if vencedores and len(candidatos) > 50:
-                sis = {n: perfis[n].pontuacao(distrito, ent, base, hoje) for n in candidatos}
-                regra = {n: perfis[n].vitorias for n in candidatos}
-                ord_sis = sorted(candidatos, key=lambda n: -sis[n])
-                ord_regra = sorted(candidatos, key=lambda n: -regra[n])
-                rank_sis = {n: i + 1 for i, n in enumerate(ord_sis)}
-                rank_regra = {n: i + 1 for i, n in enumerate(ord_regra)}
-                novos = len(candidatos) + 1  # empresa sem histórico: vai para o fim
-                v = vencedores[0]
-                pos_sistema.append(rank_sis.get(v, novos))
-                pos_regra.append(rank_regra.get(v, novos))
-                top_s, top_r = set(ord_sis[:10]), set(ord_regra[:10])
-                recall10_sis.append(len(top_s & set(participantes)) / len(participantes))
-                recall10_regra.append(len(top_r & set(participantes)) / len(participantes))
-                n_concorrentes.append(len(participantes))
-
-        # Só depois de avaliar é que o concurso entra no histórico (sem espreitar o futuro).
-        for nif, ganhou in participantes.items():
-            p = perfis[nif]
-            p.distritos[distrito] += 1
-            p.entidades.add(ent)
-            p.bases.append(base)
-            p.datas.append(hoje)
-            p.vitorias += ganhou
-
-    ps, pr = np.array(pos_sistema), np.array(pos_regra)
+    dados, n_emp = matrizes(procs, conc, INICIO_TESTE, "9999")
+    w_ini = np.array([PESOS_INICIAIS[c] for c in COMPONENTES])
+    w = np.array([PESOS.get(c, 0) for c in COMPONENTES])
     linhas = []
-    for nome, p, rc in (("Sistema (perfil)", ps, recall10_sis), ("Regra: mais vitórias", pr, recall10_regra)):
-        linhas.append(f"| {nome} | {np.median(p):.0f} | {np.mean(p <= 3):.0%} | {np.mean(p <= 10):.0%} | "
-                      f"{np.mean(p <= 50):.0%} | {np.mean(rc):.0%} |")
+    for nome, p in (("Sistema (pesos afinados em 2024)", posicoes(dados, w)),
+                    ("Sistema (pesos iniciais, à mão)", posicoes(dados, w_ini)),
+                    ("Regra: mais vitórias", posicoes(dados, regra=True))):
+        m = metricas(p)
+        linhas.append(f"| {nome} | {m['mediana']:.0f} | {m['top3']:.0%} | {m['top10']:.0%} | "
+                      f"{m['top50']:.0%} | {m['mrr']:.3f} |")
     texto = "\n".join([
         "# Fase 5: teste com o passado (limpeza, concursos de 2025–2026)",
         "",
-        f"- Concursos avaliados: {len(ps)} (com lista de concorrentes e vencedor identificado)",
-        f"- Empresas ordenadas em cada concurso: todas as que tinham histórico antes da data "
-        f"(≈ {len(perfis)} no fim); mediana de {np.median(n_concorrentes):.0f} concorrentes reais por concurso",
-        "- Perfil de cada empresa só com concursos ANTERIORES à data",
-        f"- Pesos: {PESOS}",
+        f"- Concursos avaliados: {len(dados)} (com lista de concorrentes e vencedor identificado)",
+        f"- Empresas ordenadas em cada concurso: todas as que tinham histórico antes da data (≈ {n_emp} no fim)",
+        "- Perfil de cada empresa só com concursos ANTERIORES à data; pesos escolhidos só com 2024",
+        f"- Pesos usados: {PESOS}",
         "",
-        "| Método | Posição mediana do vencedor | Vencedor no top-3 | top-10 | top-50 | Concorrentes reais no top-10 |",
+        "| Método | Posição mediana do vencedor | Top-3 | Top-10 | Top-50 | MRR |",
         "|---|---:|---:|---:|---:|---:|",
         *linhas,
+        "",
+        "MRR = média de 1/posição (1 = sempre em 1.º).",
         "",
     ])
     RESULTADOS.write_text(texto, encoding="utf-8")

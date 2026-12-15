@@ -38,8 +38,9 @@ Cada parte foi comparada com uma regra simples, em dados que o modelo nunca viu.
 | Extração de anúncios (Gemini) | campos certos em 10 anúncios | 78/78 | — |
 | Requisitos dos cadernos (Gemini 3.5 Flash-Lite) | campos certos em 27 cadernos anotados à mão | **90%** | — |
 | Preço | erro médio do rácio, 846 concursos de 2025–2026 | **0,097** | 0,102 (mediana por CPV) |
-| Recomendação | posição mediana do vencedor real entre ~860 empresas, 703 concursos de 2025–2026 | **12.ª** | 18.ª (mais vitórias) |
-| Recomendação | vencedor real no top-50 | **82%** | 68% |
+| Recomendação | posição mediana do vencedor real entre ~860 empresas, 703 concursos de 2025–2026 | **7.ª** | 18.ª (mais vitórias) |
+| Recomendação | vencedor real no top-3 | **34%** | 16% |
+| Recomendação | chance de ganhar de quem o sistema põe em 1.º, se concorrer | **30%** | 15% (média de um concorrente) |
 
 **Exemplo real.** Concurso do Instituto Superior Técnico (TED 300566-2026), preço base
 676.212 €. A regra "preço base × mediana" previa ≈ 580.900 €; o contrato foi celebrado por
@@ -53,6 +54,7 @@ Cada parte foi comparada com uma regra simples, em dados que o modelo nunca viu.
 - **IA:** o modelo rápido não falha nenhum requisito (recall 100%), mas dá falsos "sim":
   inventou cláusulas de transmissão de pessoal em 3 cadernos e confundiu certificações da
   entidade com exigências ao concorrente. Por isso o relatório diz "a confirmar no caderno".
+- **Afinação sem batota:** os pesos da recomendação foram escolhidos só com 2024 (top-3 de 22% para 35%) e medidos uma vez em 2025–2026 (34%). O fator que mais pesa: a empresa já ter ganho naquela entidade.
 - **Fuga de informação:** o n.º de concorrentes melhora muito o modelo de preço, mas só se
   sabe depois do concurso; não entra. O perfil das empresas no teste usa só concursos anteriores à data.
 
@@ -61,7 +63,7 @@ Cada parte foi comparada com uma regra simples, em dados que o modelo nunca viu.
 - Os cadernos só se descarregam sem registo na plataforma **acingov** (~48% dos concursos de limpeza);
   a Vortal (~42%) exige conta.
 - Um caderno digitalizado e um PDF sem mapa de caracteres ficaram de fora (precisariam de OCR).
-- As regras da decisão (top-10, top-30, faixa de tamanhos) foram escolhidas à mão e ainda não afinadas.
+- A chance por posição mede-se entre quem concorreu; não diz nada sobre o preço que a empresa vai propor.
 - Nomes de pessoas singulares do BASE são anonimizados ("pessoa singular").
 
 ## Estrutura

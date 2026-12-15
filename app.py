@@ -103,9 +103,8 @@ e a que preço se costuma ganhar.
 |---|---|
 | Ligação TED ↔ BASE | 79% dos anúncios ligados ao contrato |
 | Preço (rácio contratado/base) | erro médio 0,097 (regra simples: 0,102), em 846 concursos de 2025–2026 |
-| Recomendação | vencedor real na posição mediana 12 entre ~860 empresas (regra simples: 18) |
+| Recomendação | vencedor real na posição mediana 7 entre ~860 empresas (regra simples: 18); top-3 34% |
 | Requisitos dos cadernos (IA) | 90% de campos certos em 27 cadernos; alguns falsos "sim" |
 
-**Limites:** os requisitos só se leem nos cadernos da acingov; a decisão usa regras simples
-(região, tamanho, posição) ainda não afinadas; nomes de pessoas singulares estão anonimizados.
+**Limites:** os requisitos só se leem nos cadernos da acingov; a chance por posição foi medida em 2024 e confirmada em 2025–26; nomes de pessoas singulares estão anonimizados.
 """)

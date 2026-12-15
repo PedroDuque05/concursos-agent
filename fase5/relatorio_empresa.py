@@ -31,10 +31,13 @@ from abertos import concursos_abertos  # noqa: E402
 from teste_passado import Perfil, carregar  # noqa: E402
 
 BD_BASE = RAIZ / "db" / "base.sqlite"
+_calib = json.loads((RAIZ / "fase5" / "pesos.json").read_text(encoding="utf-8"))
+CHANCES = _calib.get("chance_se_concorrer_2024", [])
+CHANCE_MEDIA = _calib.get("chance_media_concorrente_2024", 0.13)
 BD_TED = RAIZ / "db" / "ted.sqlite"
 PASTA = Path(__file__).parent / "relatorios"
 MODELO_REQ = "gemini-3.5-flash-lite"
-TOP_CONCORRER = 10   # posição máxima entre todas as empresas para "concorrer"
+TOP_CONCORRER = 3    # top-3: quem concorre ganha 16–35% (média 13%), medido em 2024 e confirmado em 2025–26
 TOP_AVALIAR = 30
 
 
@@ -99,12 +102,7 @@ def construir_perfis():
     perfis = {}
     for idp, data_pub, ent, base, distrito in procs:
         for nif, ganhou in conc.get(idp, {}).items():
-            pf = perfis.setdefault(nif, Perfil())
-            pf.distritos[distrito] += 1
-            pf.entidades.add(ent)
-            pf.bases.append(base)
-            pf.datas.append(date.fromisoformat(data_pub))
-            pf.vitorias += ganhou
+            perfis.setdefault(nif, Perfil()).adicionar(distrito, ent, base, date.fromisoformat(data_pub), ganhou)
     return perfis
 
 
@@ -140,11 +138,16 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
         tamanho_ok = valor is not None and min_b <= valor <= max_b
         notas.append(f"{'✅' if tamanho_ok else '❌'} tamanho: {euros(valor)} "
                      f"(faixa habitual: {euros(min_b)} a {euros(max_b)})")
-        if ent_nif in eu.entidades:
+        if ent_nif in eu.entidades_ganhas:
+            notas.append("✅ já ganhou um concurso desta entidade (o fator que mais pesa)")
+        elif ent_nif in eu.entidades:
             notas.append("✅ já concorreu a esta entidade")
         pont = {n: pf.pontuacao(distrito, ent_nif, valor or 0, hoje) for n, pf in perfis.items()}
         posicao = 1 + sum(1 for v in pont.values() if v > pont[nif])
-        notas.append(f"posição entre {len(perfis)} empresas: {posicao}.ª")
+        chance = next((f["chance"] for f in CHANCES if f["de"] <= posicao <= f["ate"]), None)
+        notas.append(f"posição entre {len(perfis)} empresas: {posicao}.ª · chance estimada se concorrer: "
+                     f"{chance:.0%} (média de um concorrente: {CHANCE_MEDIA:.0%})" if chance is not None
+                     else f"posição entre {len(perfis)} empresas: {posicao}.ª")
 
         if regiao_ok and tamanho_ok and posicao <= TOP_CONCORRER:
             decisao = "✅ Concorrer"
@@ -179,7 +182,8 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
             else:
                 notas.append("requisitos: caderno fora da acingov (ex. Vortal, precisa de conta)")
 
-        linhas.append(f"| {decisao} | {prazo} | {fonte_c} | {(ent or '')[:38]} | {euros(valor)} | {preco_txt} | {posicao}.ª |")
+        linhas.append(f"| {decisao} | {prazo} | {fonte_c} | {(ent or '')[:38]} | {euros(valor)} | {preco_txt} | "
+                      f"{posicao}.ª | {f'{chance:.0%}' if chance is not None else '—'} |")
         blocos.append(f"### {decisao} · {ent} · prazo {prazo}\n\n"
                       f"{(titulo or '')[:160]}  \nAnúncio TED {num} · peças: {link or '—'}\n\n"
                       + "\n".join(f"- {n}" for n in notas) + "\n")
@@ -199,8 +203,8 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
         "",
         "## Resumo",
         "",
-        "| Decisão | Prazo | Fonte | Entidade | Valor estimado | Preço provável (intervalo) | Posição |",
-        "|---|---|---|---|---:|---|---:|",
+        "| Decisão | Prazo | Fonte | Entidade | Valor estimado | Preço provável (intervalo) | Posição | Chance se concorrer |",
+        "|---|---|---|---|---:|---|---:|---:|",
         *linhas,
         "",
         "Regra: ✅ concorrer se região e tamanho (faixa habitual, percentis 10–90) encaixam E a empresa "
