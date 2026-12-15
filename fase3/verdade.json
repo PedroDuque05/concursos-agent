@@ -1,0 +1,205 @@
+{
+ "_regras": {
+  "visita_obrigatoria": "true só se a visita às instalações for obrigatória para concorrer; 'poderão/recomenda-se' = false",
+  "certificacoes_iso": "certificações exigidas à EMPRESA adjudicatária (9001, 14001, 45001, SA8000...); 'aconselhável', ISO 14024 (rótulo de produtos) e certificações da própria entidade não contam",
+  "produtos_ecologicos": "true se exigir produtos com rótulo ecológico/ambiental (tipo I, Rótulo Ecológico UE) ou 'ecológicos'; só 'biodegradáveis' = false",
+  "transmissao_pessoal": "true se obrigar a assumir os trabalhadores do prestador anterior (art. 285.º Código do Trabalho / transmissão de estabelecimento)",
+  "encarregado_obrigatorio": "true se obrigar a ter encarregado, supervisor ou coordenador afeto ao contrato (incl. quadros de pessoal com encarregado)",
+  "null": "ambíguo: fica fora da conta"
+ },
+ "_metodo": "Anotado pelo Claude a partir de trechos por palavras-chave (fase3/trechos.py), sem ver as respostas do Gemini. Excluídos: 779292-2026 (digitalizado), 990-2026 (PDF sem mapa de caracteres: texto ilegível) e 195602-2026 (mesmo caderno que 122384-2026). 850018-2025 tem ~13% de texto ilegível (cid). Total: 27 cadernos.",
+ "104514-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "122384-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": false
+ },
+ "163293-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "177872-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "217938-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [
+   "9001",
+   "14001",
+   "45001"
+  ],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "236555-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": null,
+  "produtos_ecologicos": null,
+  "transmissao_pessoal": true,
+  "encarregado_obrigatorio": false
+ },
+ "321341-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "355649-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": false
+ },
+ "426127-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": false
+ },
+ "479035-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "491803-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "517571-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": true,
+  "encarregado_obrigatorio": true
+ },
+ "533405-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": false
+ },
+ "546931-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "5721-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "582690-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "697301-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "739087-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "750343-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "784747-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "790775-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": true,
+  "encarregado_obrigatorio": true
+ },
+ "804978-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": false
+ },
+ "812230-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": null,
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": true,
+  "encarregado_obrigatorio": true
+ },
+ "850018-2025": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "8884-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": false
+ },
+ "862094-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": false,
+  "transmissao_pessoal": false,
+  "encarregado_obrigatorio": true
+ },
+ "863162-2026": {
+  "visita_obrigatoria": false,
+  "certificacoes_iso": [],
+  "produtos_ecologicos": true,
+  "transmissao_pessoal": true,
+  "encarregado_obrigatorio": true
+ },
+ "_revisao": "Depois de comparar com o gemini-3.5-flash-lite, cada desacordo foi conferido no texto completo. Corrigidos 2 erros da anotação: 104514-2026 (supervisão 'obrigatoriamente por um elemento da empresa') e 5721-2026 ('um Chefe de equipa por dia e local') → encarregado_obrigatorio = true. Os restantes 13 desacordos eram erros do Gemini (6 deles cláusulas inventadas)."
+}

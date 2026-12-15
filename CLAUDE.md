@@ -127,5 +127,12 @@ concursos-agent/
   - Os dois workflows partilham `concurrency: escrita-repositorio` e fazem `git pull --rebase` antes do push.
   - Limites do Gemini grátis: a documentação oficial NÃO os publica para os modelos Flash; diz para ver em https://aistudio.google.com/rate-limit (precisa da sessão do Pedro). Confirma: no tier grátis os dados são usados pela Google → só dados públicos.
 - O repositório GitHub é PÚBLICO: nunca pôr lá dados pessoais nem segredos.
-- Próximo passo: Fase 3 (Gemini nos cadernos de encargos acingov: 30 cadernos, precisão e recall). Em paralelo: `git pull` e `python fase1/verificar.py`.
+- Fase 3 (15/12/2026), em curso:
+  - `fase3/preparar_cadernos.py`: 30 anúncios acingov → ZIP → caderno de encargos (pelo nome; ZIP dentro de ZIP) → `dados/cadernos/<n>/caderno.txt`. 27 utilizáveis: 779292 digitalizado, 990-2026 PDF sem mapa de caracteres ("(cid:..)", precisa de OCR), 195602 = mesmo caderno que 122384.
+  - Campos (5): visita_obrigatoria, certificacoes_iso, produtos_ecologicos, transmissao_pessoal (art. 285.º CT), encarregado_obrigatorio. Regras em `fase3/verdade.json` (_regras), usadas na anotação E no prompt. Campos numéricos (área, trabalhadores) adiados: estão em tabelas/anexos.
+  - Verdade: anotada pelo Claude com `fase3/trechos.py` (trechos por palavras-chave), antes de ver o Gemini; depois cada desacordo foi conferido no texto completo (2 erros meus corrigidos).
+  - `fase3/extrair_cadernos.py <modelo>`: `gemini-3.5-flash-lite` → 119/132 (90%); recall 100% em todos os campos, mas falsos "sim": transmissão de pessoal (precisão 45%, inventou cláusulas em 3 cadernos e confundiu o art. 419.º-A CCP), ISO (33%: conta as certificações da própria entidade), encarregado (80%). `gemini-3.5-flash` a correr.
+  - Gemini 15/12/2026: `gemini-flash-latest` sem resposta (timeouts/503); `gemini-3.5-flash` ~1 min por caderno; `gemini-3.5-flash-lite` ~1–2 s. Um caderno ≈ 24.000 tokens.
+- Fase 4 (15/12/2026): `fase4/modelo_preco.py`. 3.386 concursos (treino ≤ 2024: 2.540; teste 2025–2026: 846). MAE do rácio: mediana geral 0,1067; mediana por CPV 0,1018 (melhor regra); mediana da entidade 0,1068; gradient boosting 0,0974 (bate a melhor regra por 4,3%). Ganho pequeno: o rácio tem muito ruído que as variáveis de antes do concurso não explicam.
+- Próximo passo: terminar a comparação dos dois modelos na Fase 3; depois Fase 5 (decisão por empresa + teste com o passado).
 - Atualizar esta secção no fim de cada sessão de trabalho.
