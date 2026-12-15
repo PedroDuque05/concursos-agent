@@ -105,5 +105,7 @@ concursos-agent/
 - Fase 0 concluída (0.1–0.4; 0.5 retirado).
 - Repositório: branch `main`, remoto `origin` = github.com/PedroDuque05/concursos-agent (push funciona a partir deste computador).
 - Fase 1 (TED) em curso desde 15/12/2026: `fase1/recolher_ted.py` guarda os anúncios PT (cn-standard, todos os setores) em `ted/anuncios/AAAA-MM-DD.jsonl` (no git) e regista cada execução em `ted/execucoes.csv`; reconstrói `db/ted.sqlite` (fora do git; `--so-bd` só reconstrói). Carga inicial: 9.004 anúncios. GitHub Actions `.github/workflows/recolha_diaria.yml` corre às 06:00 UTC e faz commit de `ted/`. `fase1/verificar.py` mede os dias seguidos sem falhas (critério: 7).
-- Próximos passos da Fase 1: confirmar a primeira execução do Actions; carregar o histórico BASE para SQLite; ver se a coluna `concorrentes` do BASE vem preenchida (para o teste com o passado).
+- 15/12/2026: primeira execução do Actions OK (✅, 19 s, commit "Recolha TED 2026-12-15"). O Actions faz commits em `main`: fazer `git pull` antes de cada push.
+- BASE, coluna `concorrentes` (concursos de limpeza): preenchida em 4.429 de 5.406 (82%; ≥ 93% em 2020–2023). Formato: uma linha por concorrente, "NIF-Nome". Mediana de 8 concorrentes por concurso. `adjudicatarios` tem `nifEntContrato`, `descEntContrato`, `NUTsCod` e `adjudicatarioPME=Sim/Não` (26% dos contratos de limpeza ganhos por PME; 7.919 empresas diferentes). Dá para o teste com o passado: sabemos quem concorreu, quem ganhou e por quanto.
+- Próximo passo da Fase 1: carregar o histórico BASE de limpeza para SQLite (tabelas contratos e concorrentes), com o NIF como chave da empresa.
 - Atualizar esta secção no fim de cada sessão de trabalho.
