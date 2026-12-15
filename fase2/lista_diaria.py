@@ -13,6 +13,7 @@ Saída: fase2/lista_hoje.md
 """
 
 import argparse
+import sys
 import json
 import sqlite3
 import statistics
@@ -20,6 +21,8 @@ from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).parent))
+from abertos import concursos_abertos  # noqa: E402
 BD_TED = RAIZ / "db" / "ted.sqlite"
 BD_BASE = RAIZ / "db" / "base.sqlite"
 SAIDA = Path(__file__).parent / "lista_hoje.md"
@@ -34,30 +37,30 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--valor-min", type=float, default=0)
     p.add_argument("--valor-max", type=float, default=1e12)
-    p.add_argument("--cidades", nargs="*", help="ex.: Lisboa Porto (cidade da entidade)")
+    p.add_argument("--distritos", nargs="*", help="ex.: Lisboa Porto (distrito da entidade, pelo BASE)")
     args = p.parse_args()
     hoje = date.today().isoformat()
 
-    ted = sqlite3.connect(BD_TED)
-    abertos = ted.execute("""
-        SELECT publication_number, entidade, entidade_nif, titulo, valor_estimado,
-               prazo_propostas, criterio, duracao, link_pecas, dados
-        FROM anuncios
-        WHERE cpvs LIKE '%"909%' AND prazo_propostas >= ?
-        ORDER BY prazo_propostas""", (hoje,)).fetchall()
-    ted.close()
+    abertos = concursos_abertos(hoje)
 
     base = sqlite3.connect(BD_BASE)
     geral = sorted(r[0] for r in base.execute(
         "SELECT racio FROM procedimentos WHERE competitivo = 1 AND utilizavel = 1"))
     mediana_geral = geral[len(geral) // 2]
+    distrito_de = {}
+    for nif_e, d in base.execute("""
+            SELECT entidade_nif, distrito FROM procedimentos WHERE distrito IS NOT NULL
+            GROUP BY entidade_nif, distrito ORDER BY entidade_nif, COUNT(*) DESC"""):
+        distrito_de.setdefault(nif_e, d)
 
     linhas, detalhes, mostrados = [], [], 0
-    for num, ent, nif, titulo, valor, prazo, crit, dur, link, dados in abertos:
-        cidade = (json.loads(dados).get("buyer-city") or {}).get("mul", [None])[0]
+    for c in abertos:
+        num, ent, nif, titulo, valor = c["num"], c["entidade"], c["entidade_nif"], c["titulo"], c["valor"]
+        prazo, crit, link = c["prazo"], c["criterio"], c["link"]
+        distrito = distrito_de.get(nif)
         if not (args.valor_min <= (valor or 0) <= args.valor_max):
             continue
-        if args.cidades and (cidade or "").lower() not in {c.lower() for c in args.cidades}:
+        if args.distritos and (distrito or "").lower() not in {d.lower() for d in args.distritos}:
             continue
         mostrados += 1
         hist = base.execute("""
@@ -80,22 +83,24 @@ def main():
                 WHERE c.idprocedimento = ? LIMIT 1""", (u[0],)).fetchone()
             ultimo = f"{u[1][:4]}: {venc[0] if venc else '?'} ({u[4]:.2f})"
         linhas.append(
-            f"| {prazo} | {(ent or '')[:40]} | {cidade or '—'} | {euros(valor)} | "
+            f"| {prazo} | {c['fonte']} | {(ent or '')[:40]} | {distrito or '—'} | {euros(valor)} | "
             f"{euros(preco)} | {racio:.3f} ({fonte}) | {ultimo[:55] or '—'} |")
-        detalhes.append(f"- **{num}** · {(titulo or '')[:140]} · critério: {crit or '—'} · "
-                        f"duração: {dur or '—'} · peças: {link or '—'}")
+        detalhes.append(f"- **{c['fonte']} {num}** · {(titulo or '')[:140]} · critério: {crit or '—'} · "
+                        f"peças: {link or '—'}")
     base.close()
 
     texto = "\n".join([
         f"# Concursos de limpeza abertos a {date.today():%d/%m/%Y}",
         "",
-        f"- Abertos no TED (CPV 909*): {len(abertos)}; depois dos filtros: **{mostrados}**",
+        f"- Abertos (CPV 909*): {len(abertos)} — TED (diário, acima dos limiares UE): "
+        f"{sum(c['fonte'] == 'TED' for c in abertos)}; DR/BASE (semanal, nacionais): "
+        f"{sum(c['fonte'] == 'DR' for c in abertos)}; depois dos filtros: **{mostrados}**",
         f"- Preço provável = valor estimado × rácio (da entidade, se tiver ≥ {MIN_HISTORICO} "
         f"concursos no BASE; senão a mediana geral {mediana_geral:.3f}). "
         "Regra simples: a Fase 4 tem de a bater.",
         "",
-        "| Prazo | Entidade | Cidade | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |",
-        "|---|---|---|---:|---:|---|---|",
+        "| Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |",
+        "|---|---|---|---|---:|---:|---|---|",
         *linhas,
         "",
         "## Detalhe",

@@ -24,7 +24,8 @@ st.set_page_config(page_title="Agente de Concursos · Limpeza", page_icon="🧹"
 
 def versao_dados():
     """Muda quando os dados do repositório mudam (para refazer as bases)."""
-    ficheiros = list((RAIZ / "ted" / "anuncios").glob("*.jsonl")) + list((RAIZ / "base" / "limpeza").glob("*.csv"))
+    ficheiros = (list((RAIZ / "ted" / "anuncios").glob("*.jsonl")) + list((RAIZ / "base" / "limpeza").glob("*.csv"))
+                 + list((RAIZ / "base" / "anuncios").glob("*.jsonl")))
     return max(f.stat().st_mtime for f in ficheiros), len(ficheiros)
 
 
@@ -91,7 +92,8 @@ with aba_abertos:
 
 with aba_sobre:
     st.markdown("""
-**O que faz:** todos os dias lê os concursos de limpeza novos no TED, junta o histórico público
+**O que faz:** lê os concursos de limpeza novos no TED (todos os dias, concursos grandes) e no
+Diário da República via BASE (todas as semanas, concursos nacionais), junta o histórico público
 de cada entidade e de cada empresa no Portal BASE e diz a uma empresa onde vale a pena concorrer
 e a que preço se costuma ganhar.
 

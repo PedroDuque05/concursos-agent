@@ -1,4 +1,5 @@
-# Fase 1: atualiza todas as semanas o histórico BASE de limpeza (ano atual e anterior).
+# Fase 1: atualiza todas as semanas o histórico BASE de limpeza (ano atual e anterior)
+# e os anúncios nacionais de limpeza (concursos abaixo dos limiares europeus).
 name: Atualização semanal BASE
 
 on:
@@ -29,6 +30,9 @@ jobs:
 
       - name: Atualizar contratos de limpeza do BASE
         run: python fase1/atualizar_base.py
+
+      - name: Atualizar anúncios nacionais de limpeza (Diário da República, via BASE)
+        run: python fase1/atualizar_anuncios_base.py
 
       - name: Gravar no repositório
         run: |

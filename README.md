@@ -20,7 +20,7 @@ cada um com um caderno de encargos de **~40 páginas**, e a margem depende de ac
 
 | Camada | O que faz | Como |
 |---|---|---|
-| 1. Dados | Recolhe os anúncios novos do TED todos os dias e o histórico de contratos do Portal BASE todas as semanas | GitHub Actions, API TED v3, dados.gov.pt |
+| 1. Dados | Recolhe os anúncios do TED todos os dias (concursos acima dos limiares UE), os anúncios nacionais do Diário da República e o histórico de contratos do Portal BASE todas as semanas | GitHub Actions, API TED v3, dados.gov.pt |
 | 2. Ligação | Liga cada anúncio ao contrato que dele resultou (quem ganhou, por quanto) | link das peças + NIF da entidade e preço base |
 | 3. IA nos cadernos | Lê o caderno de encargos e extrai requisitos (ISO, transmissão de pessoal, produtos ecológicos, encarregado, visita obrigatória) | Gemini (tier gratuito), saída JSON com esquema |
 | 4. Preço | Prevê o rácio preço contratual ÷ preço base | gradient boosting, só com variáveis conhecidas antes do concurso |
@@ -34,6 +34,7 @@ Cada parte foi comparada com uma regra simples, em dados que o modelo nunca viu.
 | Parte | Métrica | Sistema | Regra simples |
 |---|---|---:|---:|
 | Ligação TED ↔ BASE | anúncios ligados ao contrato (180 com prazo há > 120 dias) | **79%** | — |
+| Cobertura | concursos de limpeza de 2026 vistos (TED + nacionais) vs. só TED | **456** | 206 (55% ficavam de fora) |
 | Extração de anúncios (Gemini) | campos certos em 10 anúncios | 78/78 | — |
 | Requisitos dos cadernos (Gemini 3.5 Flash-Lite) | campos certos em 27 cadernos anotados à mão | **90%** | — |
 | Preço | erro médio do rácio, 846 concursos de 2025–2026 | **0,097** | 0,102 (mediana por CPV) |

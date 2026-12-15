@@ -26,6 +26,8 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "fase5"))
 sys.path.insert(0, str(RAIZ / "fase3"))
+sys.path.insert(0, str(RAIZ / "fase2"))
+from abertos import concursos_abertos  # noqa: E402
 from teste_passado import Perfil, carregar  # noqa: E402
 
 BD_BASE = RAIZ / "db" / "base.sqlite"
@@ -122,17 +124,14 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
         WHERE k.nif = ? AND k.ganhou = 1 AND p.competitivo = 1 AND p.utilizavel = 1""", (nif,))]
     dist_ent = distrito_das_entidades(con)
 
-    ted = sqlite3.connect(BD_TED)
-    abertos = ted.execute("""
-        SELECT publication_number, entidade, entidade_nif, valor_estimado, prazo_propostas, link_pecas, titulo
-        FROM anuncios WHERE cpvs LIKE '%"909%' AND prazo_propostas >= ? ORDER BY prazo_propostas""",
-        (hoje.isoformat(),)).fetchall()
-    ted.close()
+    abertos = concursos_abertos(hoje.isoformat())
 
     min_b, max_b = np.percentile(eu.bases, [10, 90])  # faixa habitual, não os extremos
     top_distritos = ", ".join(f"{d} ({n})" for d, n in eu.distritos.most_common(5) if d)
     linhas, blocos = [], []
-    for num, ent, ent_nif, valor, prazo, link, titulo in abertos:
+    for c in abertos:
+        num, ent, ent_nif, valor = c["num"], c["entidade"], c["entidade_nif"], c["valor"]
+        prazo, link, titulo, fonte_c = c["prazo"], c["link"], c["titulo"], c["fonte"]
         distrito = dist_ent.get(ent_nif)
         notas = []
         regiao_ok = bool(distrito) and eu.distritos[distrito] > 0
@@ -180,7 +179,7 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
             else:
                 notas.append("requisitos: caderno fora da acingov (ex. Vortal, precisa de conta)")
 
-        linhas.append(f"| {decisao} | {prazo} | {(ent or '')[:38]} | {euros(valor)} | {preco_txt} | {posicao}.ª |")
+        linhas.append(f"| {decisao} | {prazo} | {fonte_c} | {(ent or '')[:38]} | {euros(valor)} | {preco_txt} | {posicao}.ª |")
         blocos.append(f"### {decisao} · {ent} · prazo {prazo}\n\n"
                       f"{(titulo or '')[:160]}  \nAnúncio TED {num} · peças: {link or '—'}\n\n"
                       + "\n".join(f"- {n}" for n in notas) + "\n")
@@ -200,8 +199,8 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
         "",
         "## Resumo",
         "",
-        "| Decisão | Prazo | Entidade | Valor estimado | Preço provável (intervalo) | Posição |",
-        "|---|---|---|---:|---|---:|",
+        "| Decisão | Prazo | Fonte | Entidade | Valor estimado | Preço provável (intervalo) | Posição |",
+        "|---|---|---|---|---:|---|---:|",
         *linhas,
         "",
         "Regra: ✅ concorrer se região e tamanho (faixa habitual, percentis 10–90) encaixam E a empresa "

@@ -140,5 +140,6 @@ concursos-agent/
 - Velocidade: `procedimentos.distrito` pré-calculado em carregar_base → teste com o passado 3m43 → 39 s; relatório 3 min → 3 s.
 - App publicada (15/12/2026): https://concursos-agent-ttaosnb5fu3fsuc6xbfy5t.streamlit.app/ (Streamlit Community Cloud, sem chave Gemini; atualiza-se a cada push no GitHub).
 - App confirmada pelo Pedro a funcionar (15/12/2026). Fase 7: README.md escrito (público: quem visita o repositório).
+- Cobertura nacional (15/12/2026): o TED só tem concursos acima dos limiares UE. `fase1/atualizar_anuncios_base.py` guarda os anúncios nacionais de limpeza (dados.gov.pt, conjunto "Anúncios" do BASE, semanal) em `base/anuncios/AAAA.jsonl` (2026: 490; 456 anúncios de procedimento, 250 = 55% NÃO estão no TED, preço base mediano 103 mil €). Atraso até ~9 dias; prazo mediano 15 dias → 69–96% ainda abertos quando chegam. `fase2/abertos.py` junta TED + nacionais sem repetidos (link das peças ou NIF + preço base). lista_diaria, relatorio_empresa e app usam-no. A 15/12/2026: 21 abertos (15 TED + 6 nacionais). No workflow semanal.
 - Próximo passo: terminar a comparação dos dois modelos na Fase 3; e-mail diário (precisa de conta do Pedro); Fase 7 (README).
 - Atualizar esta secção no fim de cada sessão de trabalho.
