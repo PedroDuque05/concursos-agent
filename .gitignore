@@ -1,0 +1,10 @@
+# Segredos
+.env
+
+# Dados grandes
+dados/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

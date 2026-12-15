@@ -1,0 +1,106 @@
+# Projeto: Agente de Concursos Públicos
+
+## Como trabalhar comigo
+- Objetivo do projeto: construir um sistema real de IA que funcione.
+- Responder sempre em português de Portugal, com linguagem simples e didática.
+- Explicar a partir de exemplos concretos, com contas passo a passo e os números do caso. Pouco texto, mais coisas expostas.
+- Ser rigoroso: dizer o grau de confiança e o que não foi verificado. Não inventar dados nem campos de APIs; confirmar na documentação ou nos dados reais.
+
+## Modo de trabalho (IMPORTANTE)
+- **O Claude faz o trabalho todo:** escreve o código, corre-o, vê os resultados, corrige os erros e usa o git. Não me pede para escrever nem correr código.
+- **Eu (Pedro) só faço o que exige uma pessoa:** criar contas e chaves de API, aceitar termos, decidir o setor, contactar PMEs, aprovar coisas importantes.
+- Quando precisares de mim, diz exatamente o que fazer, passo a passo, e porquê.
+- Mostra sempre o resultado de cada passo (números, tabelas), com uma explicação curta.
+- Uma coisa de cada vez. Cada passo tem de terminar com algo que corre e um resultado visível.
+- Cada fase termina com um número medido (taxa de acerto, erro, contagem). Sem número, a fase não está acabada.
+
+## A ideia
+Um sistema que todos os dias lê os concursos públicos novos, descobre quais servem a uma empresa concreta (PME), prevê a que preço vão ser ganhos e diz "concorrer / não concorrer, porquê".
+
+- **Utilizador:** PMEs que vendem ao Estado (limpeza, informática, consultoria…) e consultores de contratação pública.
+- **Problema:** centenas de anúncios por semana, cadernos de encargos longos, decisão difícil sobre requisitos e preço.
+
+## Fontes de dados (públicas e gratuitas)
+- **TED (Tenders Electronic Daily):** anúncios de concursos da UE. API oficial gratuita, sem chave (TED Search API v3, documentação em docs.ted.europa.eu). Dados abertos, reutilização permitida com atribuição.
+- **Portal BASE:** histórico de contratos públicos portugueses 2012–2026 (preço base, preço contratual, adjudicatário, CPV, tipo de procedimento). Extração gratuita em base.gov.pt e em dados.gov.pt (domínio público).
+- **Plataformas de contratação** (acingov, Vortal, etc.): cadernos de encargos em PDF. O acesso pode exigir registo; verificar caso a caso.
+
+## Arquitetura: 4 camadas
+1. **Dados:** recolha diária do TED, filtro por regras (país, CPV, região, prazo, valor face à capacidade da empresa) e histórico do BASE. O filtro é feito sem LLM, para manter o custo a zero.
+2. **LLM:** extração estruturada (JSON) do anúncio e do caderno de encargos, validações automáticas e comparação dos requisitos com o perfil da empresa.
+3. **ML:** prever o rácio preço contratual ÷ preço base com o histórico do BASE. Começar SEMPRE pelo modelo de referência simples (mediana do rácio por CPV) e só aceitar modelos que o batam.
+4. **Decisão + produto:** agente com ferramentas (procurar_anuncios, ler_documento, historico_base, prever_preco, perfil_empresa), relatório "concorrer / não concorrer" com grau de confiança, e-mail diário e feedback útil / não útil.
+
+## Exemplo real de referência
+Anúncio TED 300566-2026, Instituto Superior Técnico: limpeza do campus da Alameda (Lisboa), CPV 90910000, valor estimado 676.212,00 € sem IVA, 12 meses renovável até 36, prazo de entrega 01/06/2026, critério único: preço, caução de 5%, peças só em português na acingov.pt.
+
+## Plano por fases
+| Fase | Conteúdo | Output | Critério para avançar |
+|---|---|---|---|
+| 0 | Validação | Relatório de viabilidade + setor escolhido | Ver abaixo |
+| 1 | Pipeline de dados (TED diário + histórico BASE) | Base de dados atualizada sozinha | 7 dias seguidos sem falhas |
+| 2 | LLM nos anúncios | Extração JSON avaliada | Acerto medido em 50 anúncios |
+| 3 | LLM nos cadernos + perfil | Verificação de requisitos | Precisão e recall medidos em 30 cadernos |
+| 4 | ML de preço | Modelo + tabela de erros | Bater a mediana por CPV |
+| 5 | Agente + decisão | Relatórios automáticos | Concordância medida em 30 concursos |
+| 6 | Produto | E-mail diário, interface | Teste com o passado: % de concursos já decididos em que o sistema recomendou "concorrer" à empresa que ganhou, e erro do preço previsto |
+| 7 | Portfólio | README, vídeo, métricas | — |
+
+### Fase 0: as 5 validações
+- **0.1 Setor:** contar os anúncios portugueses por CPV no TED nos últimos 12 meses. Critério: ≥ 3 anúncios por semana e cadernos não demasiado técnicos (evitar a construção no início).
+- **0.2 BASE:** no setor escolhido, % de contratos com preço base e preço contratual válidos (rácio entre 0,3 e 1,0). Critério: ≥ 1.000 contratos utilizáveis.
+- **0.3 Cadernos:** tentar descarregar os PDFs de 20 anúncios. Critério: ≥ 50% acessíveis.
+- **0.4 LLM:** extrair 10 anúncios com o Gemini grátis e conferir à mão. Critério: ≥ 70% corretos.
+- **0.5 PMEs:** RETIRADO (15/12/2026). O projeto não depende de terceiros: as PMEs normalmente não partilham dados.
+
+## Independência de terceiros (decisão de 15/12/2026)
+- O sistema usa só dados públicos (TED, BASE, peças públicas). Não precisa de dados de nenhuma empresa.
+- **Perfil da empresa:** construído a partir do histórico público dela no BASE (contratos ganhos, regiões, valores, entidades, CPV).
+- **Avaliação:** teste com o passado (backtesting) em concursos já decididos, sem pedir opinião a utilizadores.
+
+## Mapa de falhas (nenhuma mata o projeto)
+- Poucos anúncios → juntar setores ou alargar a Espanha
+- API TED falha → descarregamentos em massa ou BASE
+- Preços BASE maus → anúncios de adjudicação do TED ou prever intervalos
+- ML não bate a mediana → usar a mediana e documentar
+- Cadernos inacessíveis → trabalhar só com o anúncio; o utilizador carrega o PDF
+- LLM grátis fraco → outro modelo grátis ou Ollama local
+- Teste com o passado fraco → começar pela mediana do rácio e por regras simples (região, valor), e documentar
+
+## Regras técnicas
+- **Custo zero:** só serviços gratuitos. Confirmar os limites dos tiers grátis antes de depender deles.
+- **Segredos:** a chave Gemini fica em `.env`, que está SEMPRE no `.gitignore`. Nunca pôr chaves no código.
+- **Privacidade:** o tier grátis do Gemini pode usar os dados para treino. Só enviar dados públicos; nunca dados privados de empresas.
+- **Pesado no computador, leve na nuvem:** histórico BASE, limpeza e treino de ML correm no computador. A recolha diária, os relatórios e a interface correm em GitHub Actions / Streamlit.
+
+## Stack
+Python 3.12+, Git/GitHub, requests, pandas, pdfplumber, SQLite (depois Postgres/Supabase), Gemini API (tier grátis) ou Ollama, scikit-learn (depois LightGBM), FastAPI, Streamlit, GitHub Actions.
+
+## Estrutura de pastas
+```
+concursos-agent/
+├── CLAUDE.md
+├── README.md
+├── .env            (não vai para o GitHub)
+├── .gitignore
+├── fase0/
+│   ├── contar_setores.py
+│   └── resultados.md
+└── dados/          (ficheiros grandes; não vão para o GitHub)
+```
+
+## Estado atual
+- Repositório GitHub criado (vazio): https://github.com/PedroDuque05/concursos-agent
+- Teste à API TED (14/12/2026): 8.945 concursos abertos (cn-standard) em PT nos últimos 12 meses; limpeza (909*) = 264, ≈ 5,1/semana.
+- Fase 0, passo 0.1: FEITO em 14/12/2026. Script `fase0/contar_setores.py`, tabela em `fase0/resultados.md`. 8.990 anúncios em 12 meses; 19 divisões CPV com ≥ 3/semana; limpeza (909) = 269 (5,2/semana).
+- A API TED devolve 429 (demasiados pedidos) ao fim de ~9 pedidos seguidos: o script espera e tenta de novo.
+- SETOR ESCOLHIDO (14/12/2026): limpeza, CPV 909*.
+- Fase 0, passo 0.2: FEITO em 14/12/2026. Script `fase0/base_limpeza.py`, tabelas em `fase0/resultados_base.md`, dados em `dados/base/limpeza.csv` (15 Excel anuais do dados.gov.pt, ~0,9 GB, em `dados/base/`). 24.025 contratos de limpeza; 20.398 utilizáveis (rácio 0,3–1,0); só 3.412 de concurso público/limitado (os ajustes diretos têm rácio 1,00 em 71% dos casos). Mediana do rácio nos concursos: 0,859.
+- Ler os Excel do BASE: usar `engine="calamine"` (64 s por ano, contra 390 s do padrão). Filtrar o CPV por `cpvID=909`, não por `909`.
+- Fase 0, passo 0.3: FEITO (no limite) em 14/12/2026. Script `fase0/cadernos_limpeza.py`, tabela em `fase0/resultados_cadernos.md`, ZIP em `dados/cadernos/`. 10/20 acessíveis sem registo (50%). Por plataforma (269 anúncios de limpeza): acingov 48% (10/10 acessíveis: o link do TED no campo `document-url-lot` dá um ZIP com CE + PP; tirar os "=" do fim do link), Vortal 42% (0/10: exige conta; NÃO usar a API interna da Vortal), anogov 7% (não testado).
+- Pendente do Pedro: criar conta gratuita na Vortal (community.vortal.biz), se for gratuita, para testar o acesso aos documentos.
+- Chave Gemini em `.env` (`GEMINI_API_KEY`), testada a 15/12/2026: funciona com `gemini-flash-latest` (cabeçalho `x-goog-api-key`). `gemini-2.5-flash` já não está disponível para contas novas. Limites do tier grátis ainda por confirmar.
+- Fase 0, passo 0.4: FEITO em 15/12/2026. Script `fase0/extrair_gemini.py`, tabela em `fase0/resultados_gemini.md`, JSON em `dados/gemini/`. 10 anúncios (PDF do anúncio em PT → Gemini → JSON com 8 campos), comparados com os campos estruturados do TED: 78/78 corretos (100%). ≈ 7.400 tokens por anúncio. Atenção: o teste é fácil (o PDF do anúncio é gerado a partir dos mesmos dados do TED); o teste difícil são os cadernos de encargos (Fase 3).
+- Campos TED úteis (confirmados): buyer-name, classification-cpv, estimated-value-proc, deadline-receipt-tender-date-lot, duration-period-value-lot/-unit-lot, award-criterion-type-lot (price/cost/quality), guarantee-required-lot, guarantee-required-description-lot, renewal-maximum-lot, document-url-lot.
+- Fase 0 concluída (0.1–0.4; 0.5 retirado). Próximo passo: relatório de viabilidade curto e início da Fase 1 (pipeline de dados).
+- Atualizar esta secção no fim de cada sessão de trabalho.
