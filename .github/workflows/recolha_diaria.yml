@@ -1,5 +1,5 @@
-# Fase 1 + 2: recolhe todos os dias os anúncios novos do TED e gera a lista de
-# concursos de limpeza abertos (fase2/lista_hoje.md).
+# Fase 1 + 2 + 6: recolhe todos os dias os anúncios novos do TED, gera a lista de
+# concursos de limpeza abertos (fase2/lista_hoje.md) e envia o relatório por e-mail.
 name: Recolha diária TED
 
 on:
@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependências
-        run: pip install requests pandas
+        run: pip install requests pandas markdown
 
       - name: Recolher anúncios do TED
         run: python fase1/recolher_ted.py
@@ -49,3 +49,11 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Enviar o relatório diário por e-mail (só se os segredos estiverem configurados)
+        env:
+          EMAIL_REMETENTE: ${{ secrets.EMAIL_REMETENTE }}
+          EMAIL_PALAVRA_PASSE: ${{ secrets.EMAIL_PALAVRA_PASSE }}
+          EMAIL_DESTINO: ${{ secrets.EMAIL_DESTINO }}
+          EMPRESAS_NIF: ${{ secrets.EMPRESAS_NIF }}
+        run: python fase6/enviar_email.py
