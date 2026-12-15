@@ -27,6 +27,7 @@ DROP TABLE IF EXISTS contratos;
 DROP TABLE IF EXISTS adjudicatarios;
 DROP TABLE IF EXISTS concorrentes;
 DROP TABLE IF EXISTS locais;
+DROP TABLE IF EXISTS procedimentos;
 
 CREATE TABLE contratos (
     idcontrato        INTEGER PRIMARY KEY,
@@ -48,8 +49,32 @@ CREATE TABLE contratos (
     racio             REAL,     -- preco_contratual / preco_base
     utilizavel        INTEGER,  -- 1 = rácio entre 0,3 e 1,0
     prazo_dias        INTEGER,
-    n_concorrentes    INTEGER   -- NULL = lista não preenchida
+    n_concorrentes    INTEGER,  -- NULL = lista não preenchida
+    link_pecas        TEXT,     -- igual ao document-url-lot do TED (chave da Fase 2)
+    id_incm           TEXT      -- n.º do anúncio no Diário da República
 );
+-- Um procedimento (concurso) pode ter vários contratos (lotes). O BASE repete o
+-- preço base do procedimento inteiro em cada lote, por isso o rácio certo é por
+-- procedimento: soma dos preços contratuais / preço base.
+CREATE TABLE procedimentos (
+    idprocedimento    INTEGER PRIMARY KEY,
+    entidade_nif      TEXT,
+    entidade          TEXT,
+    procedimento      TEXT,
+    competitivo       INTEGER,
+    data_publicacao   TEXT,
+    ano               INTEGER,
+    cpv_principal     TEXT,
+    n_contratos       INTEGER,
+    preco_base        REAL,
+    preco_contratual  REAL,     -- soma dos lotes
+    racio             REAL,
+    utilizavel        INTEGER,
+    link_pecas        TEXT,
+    id_incm           TEXT
+);
+CREATE INDEX idx_proc_link ON procedimentos(link_pecas);
+CREATE INDEX idx_proc_nif ON procedimentos(entidade_nif);
 CREATE TABLE adjudicatarios (
     idcontrato INTEGER, nif TEXT, nome TEXT, nuts TEXT, pme INTEGER
 );
@@ -118,6 +143,39 @@ def concorrentes_de(texto):
     return lista or None
 
 
+def normalizar_link(link):
+    """Mesma regra nos dois lados (TED e BASE): sem espaços, sem '=' no fim, minúsculas no domínio."""
+    if not isinstance(link, str) or not link.strip():
+        return None
+    link = link.strip().rstrip("=").rstrip("/")
+    return re.sub(r"^https?://(www\.)?", "", link, flags=re.I)
+
+
+def procedimentos(contratos):
+    """Junta os contratos (lotes) de cada procedimento e calcula o rácio certo."""
+    grupos = {}
+    for c in contratos:
+        grupos.setdefault(c[1], []).append(c)
+    linhas = []
+    for idproc, lotes in grupos.items():
+        bases = [l[13] for l in lotes if l[13]]
+        contratuais = [l[14] for l in lotes if l[14]]
+        if not bases or not contratuais:
+            base, soma, racio = (bases[0] if bases else None), sum(contratuais) or None, None
+        else:
+            # Se todos os lotes têm o mesmo preço base, é o do procedimento inteiro: conta uma vez.
+            base = bases[0] if len(set(bases)) == 1 else sum(bases)
+            soma = sum(contratuais)
+            racio = soma / base if base > 0 else None
+        p = lotes[0]
+        linhas.append((
+            idproc, p[6], p[7], p[3], p[4], min(l[8] for l in lotes), p[10], p[11], len(lotes),
+            base, soma, racio, int(racio is not None and 0.3 <= racio <= 1.0),
+            next((l[20] for l in lotes if l[20]), None), next((l[21] for l in lotes if l[21]), None),
+        ))
+    return linhas
+
+
 def main():
     df = pd.read_csv(CSV, low_memory=False)
     contratos, adjudicatarios, concorrentes, locais = [], [], [], []
@@ -160,15 +218,18 @@ def main():
             racio, int(racio is not None and 0.3 <= racio <= 1.0 and contratual > 0),
             int(r.prazoExecucao) if pd.notna(r.prazoExecucao) else None,
             len(set(lista)) if lista else None,
+            normalizar_link(getattr(r, "linkPecasProc", None)),
+            str(int(r.idINCM)) if pd.notna(getattr(r, "idINCM", None)) else None,
         ))
 
     BD.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(BD)
     con.executescript(ESQUEMA)
-    con.executemany(f"INSERT INTO contratos VALUES ({','.join('?' * 20)})", contratos)
+    con.executemany(f"INSERT INTO contratos VALUES ({','.join('?' * 22)})", contratos)
     con.executemany("INSERT INTO adjudicatarios VALUES (?,?,?,?,?)", adjudicatarios)
     con.executemany("INSERT INTO concorrentes VALUES (?,?,?,?)", concorrentes)
     con.executemany("INSERT INTO locais VALUES (?,?,?)", locais)
+    con.executemany(f"INSERT INTO procedimentos VALUES ({','.join('?' * 15)})", procedimentos(contratos))
     con.commit()
 
     q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731
@@ -178,6 +239,14 @@ def main():
     print(f"  concorrentes    {q('SELECT COUNT(*) FROM concorrentes'):>7}  (sem NIF: {sem_nif})")
     print(f"  locais          {q('SELECT COUNT(*) FROM locais'):>7}")
     print(f"  empresas        {q('SELECT COUNT(*) FROM empresas'):>7}")
+    print(f"  procedimentos   {q('SELECT COUNT(*) FROM procedimentos'):>7}  "
+          f"(com vários lotes: {q('SELECT COUNT(*) FROM procedimentos WHERE n_contratos > 1')})")
+    for titulo, tabela in (("por contrato     ", "contratos"), ("por procedimento ", "procedimentos")):
+        n, med = con.execute(
+            f"SELECT COUNT(*), (SELECT racio FROM {tabela} WHERE competitivo=1 AND utilizavel=1 "
+            f"ORDER BY racio LIMIT 1 OFFSET (SELECT COUNT(*)/2 FROM {tabela} WHERE competitivo=1 AND utilizavel=1)) "
+            f"FROM {tabela} WHERE competitivo=1 AND utilizavel=1").fetchone()
+        print(f"  concursos utilizáveis {titulo}: {n:>5}, mediana do rácio {med:.3f}")
     # Verificação: em cada concurso com lista, o vencedor devia estar entre os concorrentes.
     com_lista = q("SELECT COUNT(DISTINCT idcontrato) FROM concorrentes")
     com_venc = q("SELECT COUNT(DISTINCT idcontrato) FROM concorrentes WHERE ganhou = 1")

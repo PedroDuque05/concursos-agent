@@ -33,6 +33,7 @@ COLUNAS = [
     "dataPublicacao", "dataCelebracaoContrato", "Ano", "CPV",
     "precoBaseProcedimento", "precoContratual", "PrecoTotalEfetivo",
     "prazoExecucao", "LocalExecucao", "NUTs",
+    "linkPecasProc", "IDAnuncio", "idINCM", "TipoAnuncio",  # chaves para ligar ao TED (Fase 2)
 ]
 
 

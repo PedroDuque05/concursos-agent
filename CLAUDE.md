@@ -42,7 +42,7 @@ Anúncio TED 300566-2026, Instituto Superior Técnico: limpeza do campus da Alam
 | 1 | Pipeline de dados (TED diário + histórico BASE) | Base de dados atualizada sozinha | 7 dias seguidos sem falhas (medido em paralelo) |
 | 2 | Filtro por regras + ligação TED↔BASE | Lista diária de concursos de limpeza abertos, com perfil da entidade | % de anúncios TED de limpeza encontrados no BASE; filtro sem LLM |
 | 3 | LLM nos cadernos | Requisitos extraídos (área, horas, pessoal, alvarás, certificações, visita, penalidades, capacidade financeira) | Precisão e recall em 30 cadernos acingov (verdade feita pelo Claude a ler os PDF) |
-| 4 | ML de preço | Modelo + tabela de erros | Erro absoluto do rácio menor que a mediana (0,859) em concursos 2025–2026 nunca vistos |
+| 4 | ML de preço | Modelo + tabela de erros | Erro absoluto do rácio menor que a mediana por procedimento (0,891) em concursos 2025–2026 nunca vistos |
 | 5 | Decisão (perfil da empresa por NIF + preço + requisitos) | Relatório "concorrer / não concorrer, porquê" | Teste com o passado: em que posição o vencedor real fica na lista do sistema (top-3 %) |
 | 6 | Produto | E-mail diário (Actions) + interface Streamlit | Corre sozinho; relatórios gerados todos os dias |
 | 7 | Portfólio | README, métricas | — |
@@ -115,5 +115,11 @@ concursos-agent/
 - 15/12/2026: `fase1/carregar_base.py` cria `db/base.sqlite` (fora do git) a partir de `dados/base/limpeza.csv`: tabelas contratos (24.025), adjudicatarios, concorrentes (53.824), locais (distrito/concelho) e vista `empresas` (1.824 NIF; nome = o mais frequente). Nos concursos com lista, o vencedor está na lista em 99% (4.375/4.429); 2.735 desses têm também rácio utilizável → base do teste com o passado.
 - Regras aprendidas: a chave da empresa é o NIF (o nome varia: "Euromex, Lda." vs "EUROMEX - FACILITY SERVICES, LDA."). Concorrentes sem NIF ("--Nome") são pessoas singulares, quase só em ajustes diretos: ficam só no computador e nunca vão para o Gemini.
 - Nota: a vista `empresas` conta todos os procedimentos com lista (também consultas prévias e ajustes diretos); para o teste com o passado filtrar `competitivo = 1`.
-- Próximo passo: Fase 2 (filtro por regras + ligação TED↔BASE). Em paralelo: `git pull` e `python fase1/verificar.py` para ver os dias do Actions.
+- Fase 2: FEITA em 15/12/2026.
+  - `fase2/ligar_ted_base.py`: liga anúncios TED de limpeza a procedimentos BASE (tabela `ligacoes` em db/base.sqlite). 143/180 (79%) dos anúncios com prazo há > 120 dias ligados: 89 pelo link das peças (o `linkPecasProc` do BASE é igual ao `document-url-lot` do TED), 54 por NIF da entidade + preço base a ±1%. Resultado em `fase2/resultados_ligacao.md`.
+  - `fase2/lista_diaria.py`: concursos de limpeza abertos hoje (só regras, sem LLM) + histórico da entidade pelo NIF + preço provável (rácio da entidade se ≥ 3 concursos, senão mediana geral). Filtros `--valor-min`, `--valor-max`, `--cidades`. Saída `fase2/lista_hoje.md` (15 abertos a 15/12/2026).
+  - TED agora guarda `buyer-identifier` (= NIF da entidade, coluna `entidade_nif`).
+- CORREÇÃO IMPORTANTE (15/12/2026): o BASE repete o preço base do procedimento inteiro em cada lote. O rácio certo é por procedimento (soma dos lotes / preço base): tabela `procedimentos` em db/base.sqlite (21.314, dos quais 978 com vários lotes). Mediana nos concursos: 0,891 por procedimento (0,859 por contrato estava enviesado). Ex.: IST 2026, lotes 0,28 e 0,57 → 0,854 no procedimento.
+- Nos anúncios TED ligados (concursos grandes), o erro médio da regra "mediana geral 0,891" é 0,124; com 0,859 era 0,115 → os concursos grandes podem ter descontos maiores (usar o valor como variável na Fase 4).
+- Próximo passo: Fase 3 (Gemini nos cadernos de encargos acingov: 30 cadernos, precisão e recall). Em paralelo: `git pull` e `python fase1/verificar.py`.
 - Atualizar esta secção no fim de cada sessão de trabalho.

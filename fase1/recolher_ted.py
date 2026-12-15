@@ -36,7 +36,7 @@ URL_TED = "https://api.ted.europa.eu/v3/notices/search"
 
 CAMPOS = [
     "publication-number", "publication-date", "notice-type", "procedure-type",
-    "buyer-name", "buyer-city", "title-proc", "classification-cpv",
+    "buyer-name", "buyer-identifier", "buyer-city", "title-proc", "classification-cpv",
     "estimated-value-proc", "estimated-value-lot", "estimated-value-cur-lot",
     "deadline-receipt-tender-date-lot", "duration-period-value-lot",
     "duration-period-unit-lot", "renewal-maximum-lot", "award-criterion-type-lot",
@@ -123,6 +123,7 @@ CREATE TABLE anuncios (
     publication_number TEXT PRIMARY KEY,
     publication_date   TEXT,   -- AAAA-MM-DD
     entidade           TEXT,
+    entidade_nif       TEXT,   -- liga ao BASE (contratos.entidade_nif)
     titulo             TEXT,
     cpv_principal      TEXT,
     cpvs               TEXT,   -- lista JSON
@@ -160,6 +161,7 @@ def para_linha(a):
         a["publication-number"],
         (a.get("publication-date") or "")[:10],
         entidade,
+        primeiro(a.get("buyer-identifier") or []),
         titulo,
         primeiro(cpvs),
         json.dumps(cpvs),
@@ -179,7 +181,7 @@ def construir_bd():
     for ficheiro in sorted(PASTA_ANUNCIOS.glob("*.jsonl")):
         linhas = [para_linha(json.loads(l))
                   for l in ficheiro.read_text(encoding="utf-8").splitlines() if l]
-        con.executemany("INSERT OR REPLACE INTO anuncios VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", linhas)
+        con.executemany("INSERT OR REPLACE INTO anuncios VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)", linhas)
     con.commit()
     total = con.execute("SELECT COUNT(*) FROM anuncios").fetchone()[0]
     con.close()
