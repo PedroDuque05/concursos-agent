@@ -139,5 +139,6 @@ concursos-agent/
 - Fase 6 (15/12/2026): `app.py` (Streamlit) + `requirements.txt`. Constrói db/base.sqlite e db/ted.sqlite a partir dos ficheiros do repositório (cache por data dos ficheiros). Separadores: relatório por empresa (805 empresas com ≥ 3 concursos), concursos abertos hoje (`fase2/lista_hoje.md`), como funciona (métricas). Testado com `streamlit.testing.v1.AppTest`. Requisitos por IA só aparecem se houver GEMINI_API_KEY (variável de ambiente ou segredo do Streamlit); recomendado NÃO pôr a chave na app pública.
 - Velocidade: `procedimentos.distrito` pré-calculado em carregar_base → teste com o passado 3m43 → 39 s; relatório 3 min → 3 s.
 - App publicada (15/12/2026): https://concursos-agent-ttaosnb5fu3fsuc6xbfy5t.streamlit.app/ (Streamlit Community Cloud, sem chave Gemini; atualiza-se a cada push no GitHub).
+- App confirmada pelo Pedro a funcionar (15/12/2026). Fase 7: README.md escrito (público: quem visita o repositório).
 - Próximo passo: terminar a comparação dos dois modelos na Fase 3; e-mail diário (precisa de conta do Pedro); Fase 7 (README).
 - Atualizar esta secção no fim de cada sessão de trabalho.
