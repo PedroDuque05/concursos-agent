@@ -8,3 +8,6 @@ dados/
 __pycache__/
 *.pyc
 .venv/
+
+# Base SQLite (reconstruída a partir de ted/anuncios)
+db/

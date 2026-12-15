@@ -1,0 +1,44 @@
+# Fase 1: recolhe todos os dias os anúncios novos do TED e guarda-os no repositório.
+name: Recolha diária TED
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # todos os dias às 06:00 UTC (06:00 em Lisboa no inverno)
+  workflow_dispatch: {}    # permite correr à mão no separador Actions
+
+permissions:
+  contents: write          # para gravar ted/ no repositório
+
+concurrency:
+  group: recolha-ted
+  cancel-in-progress: false
+
+jobs:
+  recolher:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install requests
+
+      - name: Recolher anúncios do TED
+        run: python fase1/recolher_ted.py
+
+      - name: Gravar no repositório (também quando a recolha falha, para registar o erro)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ted/
+          if git diff --cached --quiet; then
+            echo "Nada de novo."
+          else
+            git commit -m "Recolha TED $(date -u +%Y-%m-%d)"
+            git push
+          fi
