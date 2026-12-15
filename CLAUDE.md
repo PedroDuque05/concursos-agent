@@ -8,7 +8,8 @@
 
 ## Modo de trabalho (IMPORTANTE)
 - **O Claude faz o trabalho todo:** escreve o código, corre-o, vê os resultados, corrige os erros e usa o git. Não me pede para escrever nem correr código.
-- **Eu (Pedro) só faço o que exige uma pessoa:** criar contas e chaves de API, aceitar termos, decidir o setor, contactar PMEs, aprovar coisas importantes.
+- **Eu (Pedro) só faço o que exige uma pessoa:** criar contas e chaves de API, aceitar termos, decidir o setor, aprovar coisas importantes.
+- **Não esperar:** critérios que dependem de tempo (ex.: 7 dias do Actions) medem-se em paralelo e não bloqueiam as fases seguintes. Avançar sempre.
 - Quando precisares de mim, diz exatamente o que fazer, passo a passo, e porquê.
 - Mostra sempre o resultado de cada passo (números, tabelas), com uma explicação curta.
 - Uma coisa de cada vez. Cada passo tem de terminar com algo que corre e um resultado visível.
@@ -38,13 +39,17 @@ Anúncio TED 300566-2026, Instituto Superior Técnico: limpeza do campus da Alam
 | Fase | Conteúdo | Output | Critério para avançar |
 |---|---|---|---|
 | 0 | Validação | Relatório de viabilidade + setor escolhido | Ver abaixo |
-| 1 | Pipeline de dados (TED diário + histórico BASE) | Base de dados atualizada sozinha | 7 dias seguidos sem falhas |
-| 2 | LLM nos anúncios | Extração JSON avaliada | Acerto medido em 50 anúncios |
-| 3 | LLM nos cadernos + perfil | Verificação de requisitos | Precisão e recall medidos em 30 cadernos |
-| 4 | ML de preço | Modelo + tabela de erros | Bater a mediana por CPV |
-| 5 | Agente + decisão | Relatórios automáticos | Concordância medida em 30 concursos |
-| 6 | Produto | E-mail diário, interface | Teste com o passado: % de concursos já decididos em que o sistema recomendou "concorrer" à empresa que ganhou, e erro do preço previsto |
-| 7 | Portfólio | README, vídeo, métricas | — |
+| 1 | Pipeline de dados (TED diário + histórico BASE) | Base de dados atualizada sozinha | 7 dias seguidos sem falhas (medido em paralelo) |
+| 2 | Filtro por regras + ligação TED↔BASE | Lista diária de concursos de limpeza abertos, com perfil da entidade | % de anúncios TED de limpeza encontrados no BASE; filtro sem LLM |
+| 3 | LLM nos cadernos | Requisitos extraídos (área, horas, pessoal, alvarás, certificações, visita, penalidades, capacidade financeira) | Precisão e recall em 30 cadernos acingov (verdade feita pelo Claude a ler os PDF) |
+| 4 | ML de preço | Modelo + tabela de erros | Erro absoluto do rácio menor que a mediana (0,859) em concursos 2025–2026 nunca vistos |
+| 5 | Decisão (perfil da empresa por NIF + preço + requisitos) | Relatório "concorrer / não concorrer, porquê" | Teste com o passado: em que posição o vencedor real fica na lista do sistema (top-3 %) |
+| 6 | Produto | E-mail diário (Actions) + interface Streamlit | Corre sozinho; relatórios gerados todos os dias |
+| 7 | Portfólio | README, métricas | — |
+
+Notas do plano (15/12/2026):
+- O antigo "LLM nos anúncios" (50 anúncios) foi retirado: o TED já dá esses campos estruturados (Fase 0.4: 100%). O LLM só vale a pena onde o TED não chega: os cadernos.
+- Na Fase 4, usar só variáveis conhecidas ANTES do concurso fechar (preço base, distrito, entidade, duração, critério, ano). O nº de concorrentes só se sabe depois: não usar como entrada.
 
 ### Fase 0: as 5 validações
 - **0.1 Setor:** contar os anúncios portugueses por CPV no TED nos últimos 12 meses. Critério: ≥ 3 anúncios por semana e cadernos não demasiado técnicos (evitar a construção no início).
@@ -110,5 +115,5 @@ concursos-agent/
 - 15/12/2026: `fase1/carregar_base.py` cria `db/base.sqlite` (fora do git) a partir de `dados/base/limpeza.csv`: tabelas contratos (24.025), adjudicatarios, concorrentes (53.824), locais (distrito/concelho) e vista `empresas` (1.824 NIF; nome = o mais frequente). Nos concursos com lista, o vencedor está na lista em 99% (4.375/4.429); 2.735 desses têm também rácio utilizável → base do teste com o passado.
 - Regras aprendidas: a chave da empresa é o NIF (o nome varia: "Euromex, Lda." vs "EUROMEX - FACILITY SERVICES, LDA."). Concorrentes sem NIF ("--Nome") são pessoas singulares, quase só em ajustes diretos: ficam só no computador e nunca vão para o Gemini.
 - Nota: a vista `empresas` conta todos os procedimentos com lista (também consultas prévias e ajustes diretos); para o teste com o passado filtrar `competitivo = 1`.
-- Próximo passo: medir os 7 dias do Actions (`python fase1/verificar.py` depois de `git pull`) e, em paralelo, começar a Fase 2 (LLM nos anúncios: 50 anúncios avaliados).
+- Próximo passo: Fase 2 (filtro por regras + ligação TED↔BASE). Em paralelo: `git pull` e `python fase1/verificar.py` para ver os dias do Actions.
 - Atualizar esta secção no fim de cada sessão de trabalho.
