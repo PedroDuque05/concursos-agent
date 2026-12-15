@@ -91,14 +91,8 @@ def requisitos(num, link):
     return resp
 
 
-def main():
-    p = argparse.ArgumentParser()
-    p.add_argument("nif")
-    p.add_argument("--requisitos", action="store_true", help="ler os cadernos (acingov) com o Gemini")
-    args = p.parse_args()
-    hoje = date.today()
-
-    # Perfis de todas as empresas (para a posição relativa) e o da empresa pedida.
+def construir_perfis():
+    """Perfis de todas as empresas, com todo o histórico (para a posição relativa)."""
     procs, conc = carregar()
     perfis = {}
     for idp, data_pub, ent, base, distrito in procs:
@@ -109,16 +103,23 @@ def main():
             pf.bases.append(base)
             pf.datas.append(date.fromisoformat(data_pub))
             pf.vitorias += ganhou
-    if args.nif not in perfis:
-        raise SystemExit(f"NIF {args.nif} sem concursos de limpeza no BASE.")
-    eu = perfis[args.nif]
+    return perfis
+
+
+def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
+    """Devolve o relatório em Markdown para a empresa com este NIF."""
+    hoje = date.today()
+    perfis = perfis or construir_perfis()
+    if nif not in perfis:
+        raise ValueError(f"NIF {nif} sem concursos públicos de limpeza no BASE.")
+    eu = perfis[nif]
 
     con = sqlite3.connect(BD_BASE)
-    nome = con.execute("SELECT nome FROM empresas WHERE nif=?", (args.nif,)).fetchone()[0]
+    nome = con.execute("SELECT nome FROM empresas WHERE nif=?", (nif,)).fetchone()[0]
     racios_vitorias = [r[1] for r in con.execute("""
         SELECT DISTINCT p.idprocedimento, p.racio FROM concorrentes k JOIN contratos c USING (idcontrato)
         JOIN procedimentos p ON p.idprocedimento = c.idprocedimento
-        WHERE k.nif = ? AND k.ganhou = 1 AND p.competitivo = 1 AND p.utilizavel = 1""", (args.nif,))]
+        WHERE k.nif = ? AND k.ganhou = 1 AND p.competitivo = 1 AND p.utilizavel = 1""", (nif,))]
     dist_ent = distrito_das_entidades(con)
 
     ted = sqlite3.connect(BD_TED)
@@ -143,7 +144,7 @@ def main():
         if ent_nif in eu.entidades:
             notas.append("✅ já concorreu a esta entidade")
         pont = {n: pf.pontuacao(distrito, ent_nif, valor or 0, hoje) for n, pf in perfis.items()}
-        posicao = 1 + sum(1 for v in pont.values() if v > pont[args.nif])
+        posicao = 1 + sum(1 for v in pont.values() if v > pont[nif])
         notas.append(f"posição entre {len(perfis)} empresas: {posicao}.ª")
 
         if regiao_ok and tamanho_ok and posicao <= TOP_CONCORRER:
@@ -162,7 +163,7 @@ def main():
                 notas.append(f"a sua mediana quando ganha: {np.median(racios_vitorias):.3f} "
                              f"→ {euros(valor * np.median(racios_vitorias))}")
 
-        if args.requisitos and decisao != "❌ Não concorrer":
+        if com_requisitos and decisao != "❌ Não concorrer":
             if link and "acingov.pt/acingovprod" in link:
                 try:
                     req = requisitos(num, link)
@@ -186,7 +187,7 @@ def main():
     con.close()
 
     texto = "\n".join([
-        f"# {nome} (NIF {args.nif}) · concursos de limpeza abertos a {hoje:%d/%m/%Y}",
+        f"# {nome} (NIF {nif}) · concursos de limpeza abertos a {hoje:%d/%m/%Y}",
         "",
         "## Perfil público (BASE, concursos públicos de limpeza)",
         "",
@@ -211,10 +212,18 @@ def main():
         "",
         *blocos,
     ])
-    PASTA.mkdir(parents=True, exist_ok=True)
-    destino = PASTA / f"{args.nif}.md"
-    destino.write_text(texto, encoding="utf-8")
-    print(texto)
+    if gravar:
+        PASTA.mkdir(parents=True, exist_ok=True)
+        (PASTA / f"{nif}.md").write_text(texto, encoding="utf-8")
+    return texto
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("nif")
+    p.add_argument("--requisitos", action="store_true", help="ler os cadernos (acingov) com o Gemini")
+    args = p.parse_args()
+    print(gerar(args.nif, args.requisitos))
 
 
 if __name__ == "__main__":

@@ -71,8 +71,10 @@ CREATE TABLE procedimentos (
     racio             REAL,
     utilizavel        INTEGER,
     link_pecas        TEXT,
-    id_incm           TEXT
+    id_incm           TEXT,
+    distrito          TEXT      -- o mais frequente nos locais dos seus contratos
 );
+CREATE INDEX idx_contr_proc ON contratos(idprocedimento);
 CREATE INDEX idx_proc_link ON procedimentos(link_pecas);
 CREATE INDEX idx_proc_nif ON procedimentos(entidade_nif);
 CREATE TABLE adjudicatarios (
@@ -229,7 +231,15 @@ def main():
     con.executemany("INSERT INTO adjudicatarios VALUES (?,?,?,?,?)", adjudicatarios)
     con.executemany("INSERT INTO concorrentes VALUES (?,?,?,?)", concorrentes)
     con.executemany("INSERT INTO locais VALUES (?,?,?)", locais)
-    con.executemany(f"INSERT INTO procedimentos VALUES ({','.join('?' * 15)})", procedimentos(contratos))
+    con.executemany(
+        "INSERT INTO procedimentos (idprocedimento, entidade_nif, entidade, procedimento, competitivo, "
+        "data_publicacao, ano, cpv_principal, n_contratos, preco_base, preco_contratual, racio, "
+        f"utilizavel, link_pecas, id_incm) VALUES ({','.join('?' * 15)})", procedimentos(contratos))
+    con.execute("""
+        UPDATE procedimentos SET distrito = (
+            SELECT l.distrito FROM locais l JOIN contratos c USING (idcontrato)
+            WHERE c.idprocedimento = procedimentos.idprocedimento AND l.distrito IS NOT NULL
+            GROUP BY l.distrito ORDER BY COUNT(*) DESC LIMIT 1)""")
     con.commit()
 
     q = lambda sql: con.execute(sql).fetchone()[0]  # noqa: E731

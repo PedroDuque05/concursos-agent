@@ -55,6 +55,9 @@ def instrucao(regras):
 
 
 def chave():
+    import os
+    if os.environ.get("GEMINI_API_KEY"):  # na nuvem (Streamlit / Actions) vem dos segredos
+        return os.environ["GEMINI_API_KEY"]
     for linha in (RAIZ / ".env").read_text().splitlines():
         if linha.startswith("GEMINI_API_KEY="):
             return linha.split("=", 1)[1].strip()

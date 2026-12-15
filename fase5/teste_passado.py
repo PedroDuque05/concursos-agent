@@ -34,10 +34,7 @@ PESOS = {"regiao": 3, "entidade": 1, "tamanho": 1, "atividade": 0.5, "sucesso": 
 def carregar():
     con = sqlite3.connect(BD)
     procs = con.execute("""
-        SELECT p.idprocedimento, p.data_publicacao, p.entidade_nif, p.preco_base,
-               (SELECT l.distrito FROM locais l JOIN contratos c USING (idcontrato)
-                WHERE c.idprocedimento = p.idprocedimento
-                GROUP BY l.distrito ORDER BY COUNT(*) DESC LIMIT 1)
+        SELECT p.idprocedimento, p.data_publicacao, p.entidade_nif, p.preco_base, p.distrito
         FROM procedimentos p
         WHERE p.competitivo = 1 AND p.preco_base > 0
         ORDER BY p.data_publicacao, p.idprocedimento""").fetchall()
