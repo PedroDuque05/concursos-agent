@@ -17,7 +17,7 @@
 | 2027-01-08 | Ordem dos Engenheiros | Freguesia de Avenidas Novas | 235.080 € | 228.786 € | 0.973 (entidade (4 concursos)) | 2026: Aveiclean, Limpeza e Conservação, Lda. (0.91) |
 | 2027-01-08 | Instituto de Ação Social das Forças Arma | Lisboa | 664.171 € | 540.601 € | 0.814 (entidade (15 concursos)) | 2026: TMLJ - FACILITY SERVICES, UNIPESSOAL LDA (0.80) |
 | 2027-01-11 | ISCTE - Instituto Universitário de Lisbo | Lisboa | 691.574 € | 609.169 € | 0.881 (entidade (6 concursos)) | 2025: FAIRY CLEANING SERVICES, LDA (0.85) |
-| 2027-01-13 | Direção Executiva do Serviço Nacional de | Freguesia de Ramalde | 298.901 € | 266.300 € | 0.891 (geral) | 2026: FAIRY CLEANING SERVICES, LDA (0.94) |
+| 2027-01-13 | Direção Executiva do Serviço Nacional de | Freguesia de Ramalde | 298.901 € | 266.300 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.84) |
 | 2027-01-18 | Unidade Local de Saúde de Lisboa Ocident | Freguesia de Belém | 6.193.948 € | 5.246.827 € | 0.847 (entidade (5 concursos)) | 2025: Pure Effect, Lda. (0.85) |
 | 2027-03-04 | Município de Vale de Cambra | Vale de Cambra | 354.589 € | 269.504 € | 0.760 (entidade (6 concursos)) | 2026: LABIRINTEPOPEIA (0.68) |
 

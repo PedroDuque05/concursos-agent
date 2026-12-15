@@ -1,6 +1,6 @@
 """Fase 1: carrega o histórico BASE de limpeza para db/base.sqlite.
 
-Entrada: dados/base/limpeza.csv (criado por fase0/base_limpeza.py).
+Entrada: base/limpeza/AAAA.csv (fase1/atualizar_base.py; no git, com pessoas singulares anonimizadas).
 Saída (fica só no computador, como o resto do BASE):
 - contratos       : um contrato por linha, com preços e rácio já calculados
 - adjudicatarios  : quem ganhou cada contrato (pode haver vários)
@@ -16,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parent.parent
-CSV = RAIZ / "dados" / "base" / "limpeza.csv"
+PASTA_CSV = RAIZ / "base" / "limpeza"
 BD = RAIZ / "db" / "base.sqlite"
 
 COMPETITIVOS = {"Concurso público", "Concurso limitado por prévia qualificação"}
@@ -177,7 +177,7 @@ def procedimentos(contratos):
 
 
 def main():
-    df = pd.read_csv(CSV, low_memory=False)
+    df = pd.concat((pd.read_csv(f, low_memory=False) for f in sorted(PASTA_CSV.glob("*.csv"))), ignore_index=True)
     contratos, adjudicatarios, concorrentes, locais = [], [], [], []
     sem_nif = 0
     for r in df.itertuples(index=False):

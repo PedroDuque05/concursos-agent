@@ -1,0 +1,44 @@
+# Fase 1: atualiza todas as semanas o histórico BASE de limpeza (ano atual e anterior).
+name: Atualização semanal BASE
+
+on:
+  schedule:
+    - cron: "0 7 * * 0"   # domingo às 07:00 UTC (o dados.gov.pt publica ao sábado)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: escrita-repositorio
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install requests pandas python-calamine
+
+      - name: Atualizar contratos de limpeza do BASE
+        run: python fase1/atualizar_base.py
+
+      - name: Gravar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add base/
+          if git diff --cached --quiet; then
+            echo "Nada de novo."
+          else
+            git commit -m "Atualização BASE $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi

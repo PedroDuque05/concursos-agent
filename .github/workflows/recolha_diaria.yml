@@ -1,4 +1,5 @@
-# Fase 1: recolhe todos os dias os anúncios novos do TED e guarda-os no repositório.
+# Fase 1 + 2: recolhe todos os dias os anúncios novos do TED e gera a lista de
+# concursos de limpeza abertos (fase2/lista_hoje.md).
 name: Recolha diária TED
 
 on:
@@ -7,10 +8,10 @@ on:
   workflow_dispatch: {}    # permite correr à mão no separador Actions
 
 permissions:
-  contents: write          # para gravar ted/ no repositório
+  contents: write          # para gravar ted/ e a lista no repositório
 
 concurrency:
-  group: recolha-ted
+  group: escrita-repositorio
   cancel-in-progress: false
 
 jobs:
@@ -25,20 +26,26 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependências
-        run: pip install requests
+        run: pip install requests pandas
 
       - name: Recolher anúncios do TED
         run: python fase1/recolher_ted.py
+
+      - name: Construir a base BASE e gerar a lista de hoje
+        run: |
+          python fase1/carregar_base.py
+          python fase2/lista_diaria.py
 
       - name: Gravar no repositório (também quando a recolha falha, para registar o erro)
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ted/
+          git add ted/ fase2/lista_hoje.md
           if git diff --cached --quiet; then
             echo "Nada de novo."
           else
             git commit -m "Recolha TED $(date -u +%Y-%m-%d)"
+            git pull --rebase
             git push
           fi

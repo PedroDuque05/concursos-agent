@@ -121,5 +121,11 @@ concursos-agent/
   - TED agora guarda `buyer-identifier` (= NIF da entidade, coluna `entidade_nif`).
 - CORREÇÃO IMPORTANTE (15/12/2026): o BASE repete o preço base do procedimento inteiro em cada lote. O rácio certo é por procedimento (soma dos lotes / preço base): tabela `procedimentos` em db/base.sqlite (21.314, dos quais 978 com vários lotes). Mediana nos concursos: 0,891 por procedimento (0,859 por contrato estava enviesado). Ex.: IST 2026, lotes 0,28 e 0,57 → 0,854 no procedimento.
 - Nos anúncios TED ligados (concursos grandes), o erro médio da regra "mediana geral 0,891" é 0,124; com 0,859 era 0,115 → os concursos grandes podem ter descontos maiores (usar o valor como variável na Fase 4).
+- Lacunas fechadas (15/12/2026):
+  - BASE na nuvem: `fase1/atualizar_base.py` grava `base/limpeza/AAAA.csv` (no git, 19 MB; ordenado; pessoas singulares com nome "pessoa singular", o BASE já lhes esconde o NIF). `carregar_base.py` lê destes ficheiros. Workflow `atualizar_base.yml` ao domingo 07:00 UTC (ano atual + anterior).
+  - Lista diária na nuvem: `recolha_diaria.yml` também corre `carregar_base.py` + `lista_diaria.py` e faz commit de `fase2/lista_hoje.md`.
+  - Os dois workflows partilham `concurrency: escrita-repositorio` e fazem `git pull --rebase` antes do push.
+  - Limites do Gemini grátis: a documentação oficial NÃO os publica para os modelos Flash; diz para ver em https://aistudio.google.com/rate-limit (precisa da sessão do Pedro). Confirma: no tier grátis os dados são usados pela Google → só dados públicos.
+- O repositório GitHub é PÚBLICO: nunca pôr lá dados pessoais nem segredos.
 - Próximo passo: Fase 3 (Gemini nos cadernos de encargos acingov: 30 cadernos, precisão e recall). Em paralelo: `git pull` e `python fase1/verificar.py`.
 - Atualizar esta secção no fim de cada sessão de trabalho.
