@@ -11,3 +11,6 @@ __pycache__/
 
 # Base SQLite (reconstruída a partir de ted/anuncios)
 db/
+
+# Relatórios por empresa (gerados; não publicar)
+fase5/relatorios/
