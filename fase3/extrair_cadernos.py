@@ -64,14 +64,14 @@ def chave():
     raise SystemExit("Falta GEMINI_API_KEY no .env")
 
 
-def perguntar(texto, regras, k):
+def perguntar(texto, regras, k, tentativas=6):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELO}:generateContent"
     corpo = {
         "contents": [{"parts": [{"text": instrucao(regras) + texto[:MAX_CARACTERES]}]}],
         "generationConfig": {"responseMimeType": "application/json",
                              "responseSchema": ESQUEMA, "temperature": 0},
     }
-    for tentativa in range(6):
+    for tentativa in range(tentativas):
         espera = 15 * 2**tentativa
         try:
             r = requests.post(url, headers={"x-goog-api-key": k}, json=corpo, timeout=300)
@@ -84,7 +84,7 @@ def perguntar(texto, regras, k):
         print(f"    Gemini {r.status_code}: espero {espera} s")
         time.sleep(espera)
     else:
-        raise RuntimeError("Gemini não respondeu depois de 6 tentativas")
+        raise RuntimeError(f"Gemini não respondeu depois de {tentativas} tentativas")
     r.raise_for_status()
     resp = r.json()
     texto_resp = resp["candidates"][0]["content"]["parts"][0]["text"]

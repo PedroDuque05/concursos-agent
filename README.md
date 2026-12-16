@@ -36,7 +36,7 @@ Cada parte foi comparada com uma regra simples, em dados que o modelo nunca viu.
 | Ligação TED ↔ BASE | anúncios ligados ao contrato (180 com prazo há > 120 dias) | **79%** | — |
 | Cobertura | concursos de limpeza de 2026 vistos (TED + nacionais) vs. só TED | **456** | 206 (55% ficavam de fora) |
 | Extração de anúncios (Gemini) | campos certos em 10 anúncios | 78/78 | — |
-| Requisitos dos cadernos (Gemini 3.5 Flash-Lite) | campos certos em 27 cadernos anotados à mão | **90%** | — |
+| Requisitos dos cadernos (Gemini) | campos certos em 24 cadernos anotados à mão: Flash-Lite 90%, Flash 95%, combinação usada (Flash confirma os "sim" do Flash-Lite) | **92%** | — |
 | Preço | erro médio do rácio, 846 concursos de 2025–2026 | **0,097** | 0,102 (mediana por CPV) |
 | Recomendação | posição mediana do vencedor real entre ~860 empresas, 703 concursos de 2025–2026 | **7.ª** | 18.ª (mais vitórias) |
 | Recomendação | vencedor real no top-3 | **34%** | 16% |

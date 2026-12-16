@@ -15,6 +15,7 @@ Saída: fase5/relatorios/<NIF>.md
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 from collections import Counter
@@ -36,7 +37,8 @@ CHANCES = _calib.get("chance_se_concorrer_2024", [])
 CHANCE_MEDIA = _calib.get("chance_media_concorrente_2024", 0.13)
 BD_TED = RAIZ / "db" / "ted.sqlite"
 PASTA = Path(__file__).parent / "relatorios"
-MODELO_REQ = "gemini-3.5-flash-lite"
+MODELO_REQ = "gemini-3.5-flash-lite"      # lê tudo (rápido)
+MODELO_CONFIRMA = "gemini-3.5-flash"       # confirma os "sim" de transmissão e ISO
 TOP_CONCORRER = 3    # top-3: quem concorre ganha 16–35% (média 13%), medido em 2024 e confirmado em 2025–26
 TOP_AVALIAR = 30
 
@@ -70,29 +72,56 @@ def intervalo_preco(con, entidade_nif, valor):
     return p20, p50, p80, fonte
 
 
-def requisitos(num, link):
-    """Descarrega o caderno (acingov) e pergunta ao Gemini. Guarda em cache."""
-    from extrair_cadernos import chave, perguntar
+def _texto_caderno(num, link):
     from preparar_cadernos import descarregar, escolher_ce, pdfs_do_zip
     import io
     import pdfplumber
-
-    pasta = RAIZ / "dados" / "cadernos" / num
-    cache = pasta / f"requisitos_{MODELO_REQ}.json"
-    if cache.exists():
-        return json.loads(cache.read_text(encoding="utf-8"))
-    texto_f = pasta / "caderno.txt"
+    texto_f = RAIZ / "dados" / "cadernos" / num / "caderno.txt"
     if not texto_f.exists():
         ce = escolher_ce(pdfs_do_zip(descarregar(num, link).read_bytes()))
         if not ce:
             return None
         with pdfplumber.open(io.BytesIO(ce[1])) as pdf:
             texto_f.write_text("\n".join(p.extract_text() or "" for p in pdf.pages), encoding="utf-8")
-    regras = json.loads((RAIZ / "fase3" / "verdade.json").read_text(encoding="utf-8"))["_regras"]
+    return texto_f.read_text(encoding="utf-8")
+
+
+def _perguntar(num, texto, modelo, tentativas=6):
+    """Pergunta a um modelo Gemini, com cache por caderno e por modelo."""
     import extrair_cadernos
-    extrair_cadernos.MODELO = MODELO_REQ
-    resp, _ = perguntar(texto_f.read_text(encoding="utf-8"), regras, chave())
+    cache = RAIZ / "dados" / "cadernos" / num / f"requisitos_{modelo}.json"
+    if cache.exists():
+        return json.loads(cache.read_text(encoding="utf-8"))
+    regras = json.loads((RAIZ / "fase3" / "verdade.json").read_text(encoding="utf-8"))["_regras"]
+    extrair_cadernos.MODELO = modelo
+    resp, _ = extrair_cadernos.perguntar(texto, regras, extrair_cadernos.chave(), tentativas)
     cache.write_text(json.dumps(resp, ensure_ascii=False, indent=2), encoding="utf-8")
+    return resp
+
+
+def requisitos(num, link):
+    """Combinação dos dois modelos (Fase 3, 16/12/2026: 92% vs 90% só com o rápido).
+
+    1. O modelo rápido lê o caderno todo (recall 100%, mas falsos "sim").
+    2. Se disser "sim" à transmissão de pessoal ou a ISO, o modelo forte confirma esses dois
+       campos: fica "sim" só se os dois concordarem. Se o forte não responder (quota grátis),
+       fica a resposta do rápido, marcada como não confirmada.
+    """
+    texto = _texto_caderno(num, link)
+    if texto is None:
+        return None
+    resp = dict(_perguntar(num, texto, MODELO_REQ))
+    resp["confirmado"] = None
+    if resp.get("transmissao_pessoal") or resp.get("certificacoes_iso"):
+        try:
+            forte = _perguntar(num, texto, MODELO_CONFIRMA, tentativas=1)  # sem esperas: se falhar, segue
+            iso_forte = {re.sub(r"\D", "", str(x)) for x in forte.get("certificacoes_iso") or []}
+            resp["transmissao_pessoal"] = bool(resp.get("transmissao_pessoal")) and bool(forte.get("transmissao_pessoal"))
+            resp["certificacoes_iso"] = [x for x in resp.get("certificacoes_iso") or []
+                                         if re.sub(r"\D", "", str(x)) in iso_forte]
+            resp["confirmado"] = True
+        except Exception:  # noqa: BLE001  (quota esgotada, serviço ocupado...)
+            resp["confirmado"] = False
     return resp
 
 
@@ -173,8 +202,11 @@ def gerar(nif, com_requisitos=False, perfis=None, gravar=True):
                     req, notas_req = None, f"erro: {type(e).__name__}"
                 if req:
                     iso = ", ".join(req.get("certificacoes_iso") or []) or "nenhuma"
+                    conf = {True: "transmissão e ISO confirmadas pelo modelo forte",
+                            False: "⚠️ não confirmado (quota do modelo forte esgotada)",
+                            None: "sem transmissão nem ISO a confirmar"}[req.get("confirmado")]
                     notas.append(
-                        f"requisitos (Gemini, a confirmar no caderno): ISO {iso} · "
+                        f"requisitos (Gemini, {conf}; confirmar no caderno): ISO {iso} · "
                         f"transmissão de pessoal {'SIM' if req.get('transmissao_pessoal') else 'não'} · "
                         f"produtos ecológicos {'sim' if req.get('produtos_ecologicos') else 'não'} · "
                         f"encarregado {'sim' if req.get('encarregado_obrigatorio') else 'não'} · "
