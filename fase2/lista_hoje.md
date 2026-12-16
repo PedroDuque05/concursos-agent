@@ -1,13 +1,10 @@
-# Concursos de limpeza abertos a 15/12/2026
+# Concursos de limpeza abertos a 16/12/2026
 
-- Abertos (CPV 909*): 21 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 6; depois dos filtros: **21**
+- Abertos (CPV 909*): 18 — TED (diário, acima dos limiares UE): 14; DR/BASE (semanal, nacionais): 4; depois dos filtros: **18**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-15 | TED | Serviço de Saúde da Região Autónoma da M | Região Autónoma da Madeira | 248.933 € | 157.943 € | 0.634 (entidade (9 concursos)) | 2026: IBERLIM - HIGIENE E SUSTENTABILIDADE AMBIENTAL, S |
-| 2026-12-15 | DR | Centro de Formação Profissional para o C | Porto | 145.000 € | 129.185 € | 0.891 (geral) | 2024: TMLJ - FACILITY SERVICES, UNIPESSOAL LDA (0.95) |
-| 2026-12-15 | DR | Município de Sesimbra | Setúbal | 192.000 € | 167.763 € | 0.874 (entidade (4 concursos)) | 2024: Rodolixo - Gestão de Resíduos, Lda (0.97) |
 | 2026-12-16 | TED | Município de Oeiras | Lisboa | 239.128 € | 239.128 € | 1.000 (entidade (33 concursos)) | 2026: PERENE, S.A. (1.00) |
 | 2026-12-17 | TED | Estado-Maior do Exército | Lisboa | 499.989 € | 451.580 € | 0.903 (entidade (29 concursos)) | 2026: Aveiclean-Limpeza e Conservação Lda (0.41) |
 | 2026-12-17 | TED | Município do Seixal | Setúbal | 596.666 € | 517.321 € | 0.867 (entidade (17 concursos)) | 2026: TMLJ - FACILITY SERVICES, UNIPESSOAL LDA (0.72) |
@@ -29,9 +26,6 @@
 
 ## Detalhe
 
-- **TED 837010-2026** · ICP20270047 - PRESTAÇÃO DE SERVIÇOS DE LIMPEZA EM DIVERSAS UNIDADES DO SESARAM, EPERAM · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3NTk5Mw
-- **DR 28440/2026** · Serviços de limpeza e higiene das instalações | Sede e Delegações · critério: price,quality · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3NTQ1NQ
-- **DR 28838/2026** · Aquisição de serviços de lavagem e desinfeção dos equipamentos (de superfície) de deposição de resíduos urbanos do Concelho. · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/c1lBR2ZEZEgzK1YrTzNyb0IrYUwybEh3V2JIelZWYWtwSWp4SWIyR2FsZVJ0dkt3MHQwUzdCQWg1UWNGOHVxbFVXMWpjaGtkSzFuTWpHcGlmL2FYaGc9PTY4cWU2
 - **TED 801348-2026** · DAQV 2026/1534 - Lavagem equipamentos deposição · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/MDVldHNOQ2VKSEdvNE90Y0NLaUd5MlgrdDJBVWFJcVlZaFdaOWxwMkdGc1gxaE8yYmEvWWZ4MS9GM21qRjYwMk1UUFpheDFLTXExeGN3ckc3QXh4aVE9PUVkJTBr
 - **TED 803934-2026** · Z0002/2026- Aquisição transitória, por lotes, de serviços de higiene e limpeza para as Unidades, Estabelecimentos e Órgãos do Exército · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MDgwNA
 - **TED 804978-2026** · Aquisição de serviços de Limpeza de Instalações Municipais, por lotes, com publicação no JOUE · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MTA3MA
