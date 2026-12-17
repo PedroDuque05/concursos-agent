@@ -1,11 +1,10 @@
-# Concursos de limpeza abertos a 16/12/2026
+# Concursos de limpeza abertos a 17/12/2026
 
-- Abertos (CPV 909*): 18 — TED (diário, acima dos limiares UE): 14; DR/BASE (semanal, nacionais): 4; depois dos filtros: **18**
+- Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 4; depois dos filtros: **19**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-16 | TED | Município de Oeiras | Lisboa | 239.128 € | 239.128 € | 1.000 (entidade (33 concursos)) | 2026: PERENE, S.A. (1.00) |
 | 2026-12-17 | TED | Estado-Maior do Exército | Lisboa | 499.989 € | 451.580 € | 0.903 (entidade (29 concursos)) | 2026: Aveiclean-Limpeza e Conservação Lda (0.41) |
 | 2026-12-17 | TED | Município do Seixal | Setúbal | 596.666 € | 517.321 € | 0.867 (entidade (17 concursos)) | 2026: TMLJ - FACILITY SERVICES, UNIPESSOAL LDA (0.72) |
 | 2026-12-18 | DR | Centro de Formação Profissional para a I | Leiria | 216.000 € | 192.441 € | 0.891 (geral) | 2023: OPERANDUS-Limpeza Profissional, Lda (0.81) |
@@ -20,13 +19,14 @@
 | 2027-01-08 | TED | Ordem dos Engenheiros | Lisboa | 235.080 € | 228.786 € | 0.973 (entidade (4 concursos)) | 2026: Aveiclean, Limpeza e Conservação, Lda. (0.91) |
 | 2027-01-08 | TED | Instituto de Ação Social das Forças Arma | Lisboa | 664.171 € | 540.601 € | 0.814 (entidade (15 concursos)) | 2026: TMLJ - FACILITY SERVICES, UNIPESSOAL LDA (0.80) |
 | 2027-01-11 | TED | ISCTE - Instituto Universitário de Lisbo | Lisboa | 691.574 € | 609.169 € | 0.881 (entidade (6 concursos)) | 2025: FAIRY CLEANING SERVICES, LDA (0.85) |
+| 2027-01-12 | TED | Município da Chamusca | Santarém | 360.800 € | 321.447 € | 0.891 (geral) | 2026: INTERLIMPE – FACILITY SERVICES,  SA. (0.92) |
 | 2027-01-13 | TED | Direção Executiva do Serviço Nacional de | Porto | 298.901 € | 266.300 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.84) |
+| 2027-01-14 | TED | Serviços Sociais da Administração Públic | Lisboa | 166.000 € | 156.136 € | 0.941 (entidade (22 concursos)) | 2026: TMLJ - Facility Services Unipessoal, Lda (0.96) |
 | 2027-01-18 | TED | Unidade Local de Saúde de Lisboa Ocident | Lisboa | 6.193.948 € | 5.246.827 € | 0.847 (entidade (5 concursos)) | 2025: Pure Effect, Lda. (0.85) |
 | 2027-03-04 | TED | Município de Vale de Cambra | Aveiro | 354.589 € | 269.504 € | 0.760 (entidade (6 concursos)) | 2026: LABIRINTEPOPEIA (0.68) |
 
 ## Detalhe
 
-- **TED 801348-2026** · DAQV 2026/1534 - Lavagem equipamentos deposição · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/MDVldHNOQ2VKSEdvNE90Y0NLaUd5MlgrdDJBVWFJcVlZaFdaOWxwMkdGc1gxaE8yYmEvWWZ4MS9GM21qRjYwMk1UUFpheDFLTXExeGN3ckc3QXh4aVE9PUVkJTBr
 - **TED 803934-2026** · Z0002/2026- Aquisição transitória, por lotes, de serviços de higiene e limpeza para as Unidades, Estabelecimentos e Órgãos do Exército · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MDgwNA
 - **TED 804978-2026** · Aquisição de serviços de Limpeza de Instalações Municipais, por lotes, com publicação no JOUE · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MTA3MA
 - **DR 28804/2026** · Limpeza de instalações · critério: price,quality · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MzQ0NQ
@@ -41,6 +41,8 @@
 - **TED 866234-2026** · Aquisição de serviços de limpeza com fornecimento de consumíveis e equipamentos para sedes e escritórios da Ordem dos Engenheiros · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/RzRZN2JRNlVYeUJJUktZTGU4UDg1ay9CZldpTzVkNklFZDE1QU9INkJTcVYwVlNaazZNYVFvWm1XYllDUzV3TVkxNEc3RXFZUGZwY0IzYkxWVUl4Umc9PWZlXk9k
 - **TED 867467-2026** · Concurso Público Internacional nº07/2027/GRM  Aquisição de serviços de limpeza e higiene para as instalações do IASFA I.P.  1 de março a 3 · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3NDYzNw
 - **TED 865693-2026** · CONCURSO PÚBLICO COM PUBLICIDADE INTERNACIONAL PARA A PRESTAÇÃO DE SERVIÇOS DE LIMPEZA E HIGIENIZAÇÃO NAS INSTALAÇÕES DO ISCTE  SINTRA E NA · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3OTIyOA
+- **TED 875233-2026** · Concurso Público Internacional - Aquisição de Prestação de Serviços para higienização e Limpeza para as Unidades de Saúde e Instalações de A · critério: price · peças: https://www.anogov.com/cm-chamusca/faces/app/acessoDocs.jsp?codigoAcesso=NyvThWCHaByiDsug3f1qMfATaQhHqyJ22nrY3PbAEFN3n3CNlm
 - **TED 863997-2026** · Aquisição de Serviços de Higiene e Limpeza para os Polos da DE - SNS para 2027 · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/TXJ0T255b1p5U3BxV3FsaU9KSkVWUlM2SmRIblBrUnlsc3NXZUhkL3hKeU5tYWFXQ01QSEVzdHBGVHJCYXdIaWw0NnZUODBtOTU5aWdUeVZ2bnBtN1E9PW1uOWNe
+- **TED 875922-2026** · Aquisição de Serviços de Apoio Logístico e Limpeza para os Equipamentos Sociais dos Serviços Sociais da Administração Pública (SSAP) – Perío · critério: cost,price · peças: https://community.vortal.biz/Public/public-tender-documents/Y09Eakd4c0NoNWJDM3RaZHRwbzZQbFhHN1h5Qi81c0wxempmNUg1R2J2SGx1UkF3UjFtMWFlUWVMYi83bVpWKzhnRE9pQlBNSXIrVTVzOVFpVFpyMHc9PVBSVm8x
 - **TED 866764-2026** · Prestação de serviços de limpeza nas instalações da ULS Lisboa Ocidental em 2027 · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/OEV5dDVXM0VsQ0w2R2Jqa0xWUG5keDc1NWdNbjBaYnZsRmFpajJxNGd3SitjVXZpOGFnQXZLVjQzYnZrN3gzeFBFeWplRlBtaGdub0M0TWl6QWw3NHc9PSsqRlVQ
 - **TED 79514-2026** · Aquisição de serviços de Limpeza e Higienização de Edificios Municipais · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/Q0JORTJuZHV4M0EvUnZ1UDl6cmR6aDdZZmZqak45WnpkUWFtem1IdlBBZUxTOGtYSnp6eERTVGNXWjErendtcXZ0ZGEwNHdhSE5IUFNTS1hGK2pNK1E9PTV5VSVF
