@@ -1,12 +1,10 @@
-# Concursos de limpeza abertos a 17/12/2026
+# Concursos de limpeza abertos a 18/12/2026
 
 - Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 4; depois dos filtros: **19**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-17 | TED | Estado-Maior do Exército | Lisboa | 499.989 € | 451.580 € | 0.903 (entidade (29 concursos)) | 2026: Aveiclean-Limpeza e Conservação Lda (0.41) |
-| 2026-12-17 | TED | Município do Seixal | Setúbal | 596.666 € | 517.321 € | 0.867 (entidade (17 concursos)) | 2026: TMLJ - FACILITY SERVICES, UNIPESSOAL LDA (0.72) |
 | 2026-12-18 | DR | Centro de Formação Profissional para a I | Leiria | 216.000 € | 192.441 € | 0.891 (geral) | 2023: OPERANDUS-Limpeza Profissional, Lda (0.81) |
 | 2026-12-21 | TED | Comissão de Coordenação e Desenvolviment | Faro | 549.509 € | 489.574 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.98) |
 | 2026-12-21 | DR | TML - Transportes Metropolitanos de Lisb | Lisboa | 215.000 € | 191.550 € | 0.891 (geral) | — |
@@ -22,13 +20,13 @@
 | 2027-01-12 | TED | Município da Chamusca | Santarém | 360.800 € | 321.447 € | 0.891 (geral) | 2026: INTERLIMPE – FACILITY SERVICES,  SA. (0.92) |
 | 2027-01-13 | TED | Direção Executiva do Serviço Nacional de | Porto | 298.901 € | 266.300 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.84) |
 | 2027-01-14 | TED | Serviços Sociais da Administração Públic | Lisboa | 166.000 € | 156.136 € | 0.941 (entidade (22 concursos)) | 2026: TMLJ - Facility Services Unipessoal, Lda (0.96) |
+| 2027-01-14 | TED | Teatro Nacional D. Maria II, EPE | Lisboa | 376.694 € | 335.608 € | 0.891 (geral) | — |
 | 2027-01-18 | TED | Unidade Local de Saúde de Lisboa Ocident | Lisboa | 6.193.948 € | 5.246.827 € | 0.847 (entidade (5 concursos)) | 2025: Pure Effect, Lda. (0.85) |
+| 2027-01-18 | TED | Município de Ílhavo | Aveiro | 411.516 € | 345.334 € | 0.839 (entidade (14 concursos)) | 2026: André Carrito, Unipessoal, Lda. (0.94) |
 | 2027-03-04 | TED | Município de Vale de Cambra | Aveiro | 354.589 € | 269.504 € | 0.760 (entidade (6 concursos)) | 2026: LABIRINTEPOPEIA (0.68) |
 
 ## Detalhe
 
-- **TED 803934-2026** · Z0002/2026- Aquisição transitória, por lotes, de serviços de higiene e limpeza para as Unidades, Estabelecimentos e Órgãos do Exército · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MDgwNA
-- **TED 804978-2026** · Aquisição de serviços de Limpeza de Instalações Municipais, por lotes, com publicação no JOUE · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MTA3MA
 - **DR 28804/2026** · Limpeza de instalações · critério: price,quality · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MzQ0NQ
 - **TED 811060-2026** · Aquisição de Serviços de Limpeza das Instalações da CCDR Algarve, I.P. - 2027/2029 · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/WFNkWVJhelh4cjJsRGlNUEw1TllCYzZ3cDNHMVFtY3pNd1VKNnVYcmJZM0ZVL3lra3p1ZnJZRVlKZVBuamsvNUFCZzl5Y2FKYVg0S0x1TXN1QTF4WXc9PTNHJjFq
 - **DR 29043/2026** · Aquisição de serviços de limpeza e higienização para os espaços navegante® · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/cHNJRDh4bmRlaXZobzBhMmo4dm1ZeTdJVHJXUnZnWWx3bEdJVWgzTGVBQlN3SjcrbmFCb0NEMWtQKzhiZUtwenJJaTAyVVg3WmUyTEhxaXFSMFBCZlE9PVEhRSpz
@@ -44,5 +42,7 @@
 - **TED 875233-2026** · Concurso Público Internacional - Aquisição de Prestação de Serviços para higienização e Limpeza para as Unidades de Saúde e Instalações de A · critério: price · peças: https://www.anogov.com/cm-chamusca/faces/app/acessoDocs.jsp?codigoAcesso=NyvThWCHaByiDsug3f1qMfATaQhHqyJ22nrY3PbAEFN3n3CNlm
 - **TED 863997-2026** · Aquisição de Serviços de Higiene e Limpeza para os Polos da DE - SNS para 2027 · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/TXJ0T255b1p5U3BxV3FsaU9KSkVWUlM2SmRIblBrUnlsc3NXZUhkL3hKeU5tYWFXQ01QSEVzdHBGVHJCYXdIaWw0NnZUODBtOTU5aWdUeVZ2bnBtN1E9PW1uOWNe
 - **TED 875922-2026** · Aquisição de Serviços de Apoio Logístico e Limpeza para os Equipamentos Sociais dos Serviços Sociais da Administração Pública (SSAP) – Perío · critério: cost,price · peças: https://community.vortal.biz/Public/public-tender-documents/Y09Eakd4c0NoNWJDM3RaZHRwbzZQbFhHN1h5Qi81c0wxempmNUg1R2J2SGx1UkF3UjFtMWFlUWVMYi83bVpWKzhnRE9pQlBNSXIrVTVzOVFpVFpyMHc9PVBSVm8x
+- **TED 884878-2026** · Prestação de serviços de limpeza da sede e do armazém do Cacém — 2027–2030 · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3OTcxNg
 - **TED 866764-2026** · Prestação de serviços de limpeza nas instalações da ULS Lisboa Ocidental em 2027 · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/OEV5dDVXM0VsQ0w2R2Jqa0xWUG5keDc1NWdNbjBaYnZsRmFpajJxNGd3SitjVXZpOGFnQXZLVjQzYnZrN3gzeFBFeWplRlBtaGdub0M0TWl6QWw3NHc9PSsqRlVQ
+- **TED 884839-2026** · Prestação de serviços de higiene e limpeza e serviços conexos nas Unidades de Cuidados de Saúde Primárias de Ílhavo e Equipamentos Municipai · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MDUxMw
 - **TED 79514-2026** · Aquisição de serviços de Limpeza e Higienização de Edificios Municipais · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/Q0JORTJuZHV4M0EvUnZ1UDl6cmR6aDdZZmZqak45WnpkUWFtem1IdlBBZUxTOGtYSnp6eERTVGNXWjErendtcXZ0ZGEwNHdhSE5IUFNTS1hGK2pNK1E9PTV5VSVF
