@@ -1,11 +1,10 @@
-# Concursos de limpeza abertos a 18/12/2026
+# Concursos de limpeza abertos a 19/12/2026
 
-- Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 4; depois dos filtros: **19**
+- Abertos (CPV 909*): 18 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 3; depois dos filtros: **18**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-18 | DR | Centro de Formação Profissional para a I | Leiria | 216.000 € | 192.441 € | 0.891 (geral) | 2023: OPERANDUS-Limpeza Profissional, Lda (0.81) |
 | 2026-12-21 | TED | Comissão de Coordenação e Desenvolviment | Faro | 549.509 € | 489.574 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.98) |
 | 2026-12-21 | DR | TML - Transportes Metropolitanos de Lisb | Lisboa | 215.000 € | 191.550 € | 0.891 (geral) | — |
 | 2026-12-23 | DR | Município de Arruda dos Vinhos | Lisboa | 213.333 € | 196.551 € | 0.921 (entidade (5 concursos)) | 2026: JMC Cleaning Services (0.93) |
@@ -27,7 +26,6 @@
 
 ## Detalhe
 
-- **DR 28804/2026** · Limpeza de instalações · critério: price,quality · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MzQ0NQ
 - **TED 811060-2026** · Aquisição de Serviços de Limpeza das Instalações da CCDR Algarve, I.P. - 2027/2029 · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/WFNkWVJhelh4cjJsRGlNUEw1TllCYzZ3cDNHMVFtY3pNd1VKNnVYcmJZM0ZVL3lra3p1ZnJZRVlKZVBuamsvNUFCZzl5Y2FKYVg0S0x1TXN1QTF4WXc9PTNHJjFq
 - **DR 29043/2026** · Aquisição de serviços de limpeza e higienização para os espaços navegante® · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/cHNJRDh4bmRlaXZobzBhMmo4dm1ZeTdJVHJXUnZnWWx3bEdJVWgzTGVBQlN3SjcrbmFCb0NEMWtQKzhiZUtwenJJaTAyVVg3WmUyTEhxaXFSMFBCZlE9PVEhRSpz
 - **DR 29096/2026** · Prestação de serviços de higiene e limpeza em edifícios municipais de Arruda dos Vinhos · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/c3R1RTYybExQY3V3cktmTGYzUDE0b2o4cCt4dXdBb0dvY2lEb1Q4c0lYZS9UaE1YeitwYXVQZzRsaFJlR1h5UjZuZGc0UlhBY3RIQ1JSQWZ1aXRwSnc9PWZ0WlFz
