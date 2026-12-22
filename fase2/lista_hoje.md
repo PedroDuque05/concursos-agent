@@ -1,12 +1,10 @@
-# Concursos de limpeza abertos a 21/12/2026
+# Concursos de limpeza abertos a 22/12/2026
 
-- Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 16; DR/BASE (semanal, nacionais): 3; depois dos filtros: **19**
+- Abertos (CPV 909*): 17 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 2; depois dos filtros: **17**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-21 | TED | Comissão de Coordenação e Desenvolviment | Faro | 549.509 € | 489.574 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.98) |
-| 2026-12-21 | DR | TML - Transportes Metropolitanos de Lisb | Lisboa | 215.000 € | 191.550 € | 0.891 (geral) | — |
 | 2026-12-23 | DR | Município de Arruda dos Vinhos | Lisboa | 213.333 € | 196.551 € | 0.921 (entidade (5 concursos)) | 2026: JMC Cleaning Services (0.93) |
 | 2026-12-24 | TED | Município de Albufeira | Faro | 364.000 € | 355.143 € | 0.976 (entidade (19 concursos)) | 2025: SAMSIC PORTUGAL - FACILITY SERVICES, S.A. (0.71) |
 | 2026-12-28 | DR | Serviços Municipalizados de Águas e Sane | Lisboa | 45.964 € | 34.766 € | 0.756 (entidade (3 concursos)) | 2026: Iberlim (0.54) |
@@ -27,8 +25,6 @@
 
 ## Detalhe
 
-- **TED 811060-2026** · Aquisição de Serviços de Limpeza das Instalações da CCDR Algarve, I.P. - 2027/2029 · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/WFNkWVJhelh4cjJsRGlNUEw1TllCYzZ3cDNHMVFtY3pNd1VKNnVYcmJZM0ZVL3lra3p1ZnJZRVlKZVBuamsvNUFCZzl5Y2FKYVg0S0x1TXN1QTF4WXc9PTNHJjFq
-- **DR 29043/2026** · Aquisição de serviços de limpeza e higienização para os espaços navegante® · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/cHNJRDh4bmRlaXZobzBhMmo4dm1ZeTdJVHJXUnZnWWx3bEdJVWgzTGVBQlN3SjcrbmFCb0NEMWtQKzhiZUtwenJJaTAyVVg3WmUyTEhxaXFSMFBCZlE9PVEhRSpz
 - **DR 29096/2026** · Prestação de serviços de higiene e limpeza em edifícios municipais de Arruda dos Vinhos · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/c3R1RTYybExQY3V3cktmTGYzUDE0b2o4cCt4dXdBb0dvY2lEb1Q4c0lYZS9UaE1YeitwYXVQZzRsaFJlR1h5UjZuZGc0UlhBY3RIQ1JSQWZ1aXRwSnc9PWZ0WlFz
 - **TED 822749-2026** · Concurso Público com publicação no JOUE para aquisição de serviços de limpeza nas escolas do Município de Albufeira · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/N0xxQlQ0L01XbVFTbU9zMnhOcUN4a3IwcytVRDZjL2p4bnprWEdxMGJUeldUcE55OEY2WnlleCs5czRjZnRnSk1jTlplbHc5cXY4OS80SGNHUnFiYWc9PSFUc2xT
 - **DR 28883/2026** · Prestação de serviços para a higienização dos reservatórios de água dos SMAS de Mafra, para o triénio 2027-2029 · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/Mzh3bWRVelp4NEdna2J6OWo1VmhCaFNEWndGRmhxNk5zcWtzRW0zTU9aQXg5ZXlBRk1adGt5T3dtbWNwKzJuNnFZQkhUa05TZHZxajViWi95a2FUbXc9PWVJRkMk
