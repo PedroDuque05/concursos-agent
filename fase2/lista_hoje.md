@@ -1,6 +1,6 @@
-# Concursos de limpeza abertos a 22/12/2026
+# Concursos de limpeza abertos a 23/12/2026
 
-- Abertos (CPV 909*): 17 — TED (diário, acima dos limiares UE): 15; DR/BASE (semanal, nacionais): 2; depois dos filtros: **17**
+- Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 17; DR/BASE (semanal, nacionais): 2; depois dos filtros: **19**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
@@ -18,9 +18,11 @@
 | 2027-01-13 | TED | Direção Executiva do Serviço Nacional de | Porto | 298.901 € | 266.300 € | 0.891 (geral) | 2025: Fine Facility Services, Lda (0.84) |
 | 2027-01-14 | TED | Serviços Sociais da Administração Públic | Lisboa | 166.000 € | 156.136 € | 0.941 (entidade (22 concursos)) | 2026: TMLJ - Facility Services Unipessoal, Lda (0.96) |
 | 2027-01-14 | TED | Teatro Nacional D. Maria II, EPE | Lisboa | 376.694 € | 335.608 € | 0.891 (geral) | — |
+| 2027-01-17 | TED | Município de Setúbal | Setúbal | 626.934 € | 526.625 € | 0.840 (entidade (7 concursos)) | 2026: Real Prestigio (0.84) |
 | 2027-01-18 | TED | Unidade Local de Saúde de Lisboa Ocident | Lisboa | 6.193.948 € | 5.246.827 € | 0.847 (entidade (5 concursos)) | 2025: Pure Effect, Lda. (0.85) |
 | 2027-01-18 | TED | Município de Ílhavo | Aveiro | 411.516 € | 345.334 € | 0.839 (entidade (14 concursos)) | 2026: André Carrito, Unipessoal, Lda. (0.94) |
 | 2027-01-20 | TED | I3S - Instituto de Investigação e Inovaç | Porto | 933.763 € | 831.917 € | 0.891 (geral) | 2026: Rekeep Portugal, Lda. (0.98) |
+| 2027-01-20 | TED | Município de Estarreja | Aveiro | 713.544 € | 549.072 € | 0.769 (entidade (9 concursos)) | 2025: André Carrito, Unipessoal, Lda. (0.96) |
 | 2027-03-04 | TED | Município de Vale de Cambra | Aveiro | 354.589 € | 269.504 € | 0.760 (entidade (6 concursos)) | 2026: LABIRINTEPOPEIA (0.68) |
 
 ## Detalhe
@@ -38,7 +40,9 @@
 - **TED 863997-2026** · Aquisição de Serviços de Higiene e Limpeza para os Polos da DE - SNS para 2027 · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/TXJ0T255b1p5U3BxV3FsaU9KSkVWUlM2SmRIblBrUnlsc3NXZUhkL3hKeU5tYWFXQ01QSEVzdHBGVHJCYXdIaWw0NnZUODBtOTU5aWdUeVZ2bnBtN1E9PW1uOWNe
 - **TED 875922-2026** · Aquisição de Serviços de Apoio Logístico e Limpeza para os Equipamentos Sociais dos Serviços Sociais da Administração Pública (SSAP) – Perío · critério: cost,price · peças: https://community.vortal.biz/Public/public-tender-documents/Y09Eakd4c0NoNWJDM3RaZHRwbzZQbFhHN1h5Qi81c0wxempmNUg1R2J2SGx1UkF3UjFtMWFlUWVMYi83bVpWKzhnRE9pQlBNSXIrVTVzOVFpVFpyMHc9PVBSVm8x
 - **TED 884878-2026** · Prestação de serviços de limpeza da sede e do armazém do Cacém — 2027–2030 · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3OTcxNg
+- **TED 895947-2026** · SERVIÇOS DE LIMPEZA PARA OS ESTABELECIMENTOS DE ENSINO DO MUNICÍPIO DE SETÚBAL. · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE4MTkxNw
 - **TED 866764-2026** · Prestação de serviços de limpeza nas instalações da ULS Lisboa Ocidental em 2027 · critério: price,quality · peças: https://community.vortal.biz/Public/public-tender-documents/OEV5dDVXM0VsQ0w2R2Jqa0xWUG5keDc1NWdNbjBaYnZsRmFpajJxNGd3SitjVXZpOGFnQXZLVjQzYnZrN3gzeFBFeWplRlBtaGdub0M0TWl6QWw3NHc9PSsqRlVQ
 - **TED 884839-2026** · Prestação de serviços de higiene e limpeza e serviços conexos nas Unidades de Cuidados de Saúde Primárias de Ílhavo e Equipamentos Municipai · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3MDUxMw
 - **TED 884989-2026** · Aquisição de Serviços de Higiene e Limpeza para as Instalações do i3S · critério: price · peças: https://www.compraspt.com/cpt-i3s/faces/app/acessoDocs.jsp?codigoAcesso=saYcAR1N8KOZPwOhUf1wOfj5Re8MxEfbwUUBAuZkYhAL93nWQE
+- **TED 897098-2026** · Aquisição de Serviços de Higiene e Limpeza para as Unidades Funcionais do Centro de Saúde de Estarreja · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE4MjE3Nw
 - **TED 79514-2026** · Aquisição de serviços de Limpeza e Higienização de Edificios Municipais · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/Q0JORTJuZHV4M0EvUnZ1UDl6cmR6aDdZZmZqak45WnpkUWFtem1IdlBBZUxTOGtYSnp6eERTVGNXWjErendtcXZ0ZGEwNHdhSE5IUFNTS1hGK2pNK1E9PTV5VSVF
