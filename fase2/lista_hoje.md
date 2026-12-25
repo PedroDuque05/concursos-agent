@@ -1,11 +1,10 @@
-# Concursos de limpeza abertos a 24/12/2026
+# Concursos de limpeza abertos a 25/12/2026
 
-- Abertos (CPV 909*): 20 — TED (diário, acima dos limiares UE): 19; DR/BASE (semanal, nacionais): 1; depois dos filtros: **20**
+- Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 18; DR/BASE (semanal, nacionais): 1; depois dos filtros: **19**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-24 | TED | Município de Albufeira | Faro | 364.000 € | 355.143 € | 0.976 (entidade (19 concursos)) | 2025: SAMSIC PORTUGAL - FACILITY SERVICES, S.A. (0.71) |
 | 2026-12-28 | DR | Serviços Municipalizados de Águas e Sane | Lisboa | 45.964 € | 34.766 € | 0.756 (entidade (3 concursos)) | 2026: Iberlim (0.54) |
 | 2027-01-03 | TED | Instituto de Educação, Qualidade e Avali | — | 263.000 € | 234.314 € | 0.891 (geral) | — |
 | 2027-01-03 | TED | Município da Chamusca | Santarém | 360.800 € | 321.447 € | 0.891 (geral) | 2026: INTERLIMPE – FACILITY SERVICES,  SA. (0.92) |
@@ -28,7 +27,6 @@
 
 ## Detalhe
 
-- **TED 822749-2026** · Concurso Público com publicação no JOUE para aquisição de serviços de limpeza nas escolas do Município de Albufeira · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/N0xxQlQ0L01XbVFTbU9zMnhOcUN4a3IwcytVRDZjL2p4bnprWEdxMGJUeldUcE55OEY2WnlleCs5czRjZnRnSk1jTlplbHc5cXY4OS80SGNHUnFiYWc9PSFUc2xT
 - **DR 28883/2026** · Prestação de serviços para a higienização dos reservatórios de água dos SMAS de Mafra, para o triénio 2027-2029 · critério: price · peças: https://community.vortal.biz/Public/public-tender-documents/Mzh3bWRVelp4NEdna2J6OWo1VmhCaFNEWndGRmhxNk5zcWtzRW0zTU9aQXg5ZXlBRk1adGt5T3dtbWNwKzJuNnFZQkhUa05TZHZxajViWi95a2FUbXc9PWVJRkMk
 - **TED 863162-2026** · Aquisição de Serviços de limpeza e piquete de limpeza para o ano de 2027 para o EduQA Rio e para o EduQA colina · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3NjU4Mw
 - **TED 866950-2026** · Concurso Público Internacional - Aquisição de Prestação de Serviços para higienização e Limpeza para as Unidades de Saúde e Instalações de A · critério: price · peças: https://www.anogov.com/cm-chamusca/faces/app/acessoDocs.jsp?codigoAcesso=NyvThWCHaByiDsug3f1qMfATaQhHqyJ22nrY3PbAEFN3n3CNlm
