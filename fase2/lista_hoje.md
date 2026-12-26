@@ -1,4 +1,4 @@
-# Concursos de limpeza abertos a 25/12/2026
+# Concursos de limpeza abertos a 26/12/2026
 
 - Abertos (CPV 909*): 19 — TED (diário, acima dos limiares UE): 18; DR/BASE (semanal, nacionais): 1; depois dos filtros: **19**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
