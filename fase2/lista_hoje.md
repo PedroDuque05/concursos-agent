@@ -1,11 +1,10 @@
-# Concursos de limpeza abertos a 31/12/2026
+# Concursos de limpeza abertos a 01/01/2027
 
-- Abertos (CPV 909*): 25 — TED (diário, acima dos limiares UE): 22; DR/BASE (semanal, nacionais): 3; depois dos filtros: **25**
+- Abertos (CPV 909*): 24 — TED (diário, acima dos limiares UE): 22; DR/BASE (semanal, nacionais): 2; depois dos filtros: **24**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
 
 | Prazo | Fonte | Entidade | Distrito | Valor estimado | Preço provável | Rácio usado | Último concurso de limpeza (vencedor, rácio) |
 |---|---|---|---|---:|---:|---|---|
-| 2026-12-31 | DR | Município da Ribeira Grande | Região Autónoma dos Açores | 80.000 € | 71.274 € | 0.891 (geral) | — |
 | 2027-01-03 | TED | Instituto de Educação, Qualidade e Avali | — | 263.000 € | 234.314 € | 0.891 (geral) | — |
 | 2027-01-03 | TED | Município da Chamusca | Santarém | 360.800 € | 321.447 € | 0.891 (geral) | 2026: INTERLIMPE – FACILITY SERVICES,  SA. (0.92) |
 | 2027-01-08 | TED | IHM - Investimentos Habitacionais da Mad | — | 300.000 € | 267.279 € | 0.891 (geral) | 2026: SERLIMA clean - Serviços de limpeza, S. A. (1.00) |
@@ -33,7 +32,6 @@
 
 ## Detalhe
 
-- **DR 29765/2026** · Concurso Público para a Implementação do Controlo de Pragas, para o ano de 2027 · critério: price · peças: https://www.anogov.com/cm-ribeiragrande/faces/app/acessoDocs.jsp?codigoAcesso=PphybiTFGa9yKTV0wKmDgSX4O8d8Ozhqytoj9qOanBxIGsjlOy
 - **TED 863162-2026** · Aquisição de Serviços de limpeza e piquete de limpeza para o ano de 2027 para o EduQA Rio e para o EduQA colina · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE3NjU4Mw
 - **TED 866950-2026** · Concurso Público Internacional - Aquisição de Prestação de Serviços para higienização e Limpeza para as Unidades de Saúde e Instalações de A · critério: price · peças: https://www.anogov.com/cm-chamusca/faces/app/acessoDocs.jsp?codigoAcesso=NyvThWCHaByiDsug3f1qMfATaQhHqyJ22nrY3PbAEFN3n3CNlm
 - **TED 862094-2026** · Aquisição de Serviços de Limpeza IHM - Sede e Espaços não Contíguos · critério: price · peças: https://www.acingov.pt/acingovprod/2/zonaPublica/zona_publica_c/donwloadProcedurePiece/MTE2MDUwMw
