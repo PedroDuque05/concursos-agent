@@ -1,4 +1,4 @@
-# Concursos de limpeza abertos a 01/01/2027
+# Concursos de limpeza abertos a 02/01/2027
 
 - Abertos (CPV 909*): 24 — TED (diário, acima dos limiares UE): 22; DR/BASE (semanal, nacionais): 2; depois dos filtros: **24**
 - Preço provável = valor estimado × rácio (da entidade, se tiver ≥ 3 concursos no BASE; senão a mediana geral 0.891). Regra simples: a Fase 4 tem de a bater.
